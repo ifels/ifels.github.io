@@ -208,10 +208,10 @@
     </p>
   </div>
 
-  <h3><span>0.9 起：自动改用 JNA</span></h3>
+  <h3><span>0.9.0 起：自动改用 JNA</span></h3>
 
   <p>
-    <span>从 Control Flex 0.9 起，随包的 <code>cfx-gamepadjni</code> 在同一个 JAR 里带了两套独立后端：JNI（<code>gamepadjni.dll</code>，由 Control Flex 自己编译）和按符号名直接调用 SDL3 的 JNA。一个 JAR、一套公开 API，不需要改任何设置。</span>
+    <span>从 Control Flex 0.9.0 起，随包的 <code>cfx-gamepadjni</code> 在同一个 JAR 里带了两套独立后端：JNI（<code>gamepadjni.dll</code>，由 Control Flex 自己编译）和按符号名直接调用 SDL3 的 JNA。一个 JAR、一套公开 API，不需要改任何设置。</span>
   </p>
   <p>
     <span>顺序是固定的：先试 JNI，如果 <code>System.load</code> 被拒绝，就在同一次 <code>initialize()</code> 里改用 JNA。JNA 自己的原生库 <code>jnidispatch</code> 从 1.8.9 起就在 Minecraft 的 classpath 上，被成千上万的程序用过，微软云端有它的信誉记录。</span>
@@ -232,7 +232,7 @@
 
   <h3><span>你该做什么</span></h3>
   <ol>
-    <li><span><b>更新到 Control Flex 0.9 或更新版本。</b>0.8.9 及更早只有一条后端，被 SAC 拦下就等于完全没有手柄，部分版本还会崩溃。这些旧版本上关闭 SAC 仍是唯一的临时办法 —— 具体步骤见<a href="https://support.microsoft.com/zh-cn/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">微软官方：关闭智能应用控制</a>。</span>
+    <li><span><b>更新到 Control Flex 0.9.0 或更新版本。</b>0.8.9 及更早只有一条后端，被 SAC 拦下就等于完全没有手柄，部分版本还会崩溃。这些旧版本上关闭 SAC 仍是唯一的临时办法 —— 具体步骤见<a href="https://support.microsoft.com/zh-cn/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">微软官方：关闭智能应用控制</a>。</span>
 
       <div class="callout danger">
         <p>
@@ -291,7 +291,7 @@
   </div>
 
   <p>
-    <span>加载顺序是 SDL3 先、<code>gamepadjni.dll</code> 后。SDL3 是两套后端共同的前置，所以它一旦被拦，JNI 和 JNA 都起不来，0.9 的回退也帮不上。</span>
+    <span>加载顺序是 SDL3 先、<code>gamepadjni.dll</code> 后。SDL3 是两套后端共同的前置，所以它一旦被拦，JNI 和 JNA 都起不来，0.9.0 的回退也帮不上。</span>
   </p>
   <p>
     <span>这种失败不会出现上面的双后端失败块，而是单独一行：</span>
