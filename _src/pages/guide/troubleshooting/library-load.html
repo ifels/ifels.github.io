@@ -133,7 +133,7 @@
 
   <h3><span data-i18n="guide.troubleshooting.47">What to do</span></h3>
   <ol>
-    <li><span data-i18n="guide.troubleshooting.48"><b>Once 0.9.0 is released, update to Control Flex 0.9.0 or newer.</b> 0.8.9 and older have a single backend, so a SAC block means no controller at all, and on some versions a crash. Until then, turning SAC off is the only workaround — see <a href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">Microsoft: turn off Smart App Control</a>.</span>
+    <li><span data-i18n="guide.troubleshooting.48"><b>Update to Control Flex 0.9.0 or newer.</b> 0.8.9 and older have a single backend, so a SAC block means no controller at all, and on some versions a crash. Turning SAC off remains the only workaround on those older versions — see <a href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">Microsoft: turn off Smart App Control</a>.</span>
 
       <div class="callout danger">
         <p>
@@ -144,7 +144,7 @@
         </p>
       </div>
     </li>
-    <li><span data-i18n="guide.troubleshooting.49"><b>On 1.7.10, do one extra step:</b> that Minecraft version ships no JNA, so the fallback has nothing to bind to — see the next section.</span></li>
+    <li id="jna"><span data-i18n="guide.troubleshooting.49"><b>On MC 1.7.10, do one extra step:</b> download <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider</a> from CurseForge and put the jar in the instance's <code>mods</code> folder.</span></li>
     <li><span data-i18n="guide.troubleshooting.50"><b>To confirm which backend ran,</b> use the diagnostic switch at the end of this page and compare the two log lines.</span></li>
   </ol>
 
@@ -202,20 +202,6 @@
 
   <p class="small muted">
     <span data-i18n="guide.troubleshooting.library-load.libs.p4">If you see this line, SAC blocked SDL3, not <code>gamepadjni.dll</code>.</span>
-  </p>
-
-  <h2 id="jna"><span data-i18n="guide.troubleshooting.51">1.7.10: install JNA Provider</span></h2>
-  <p>
-    <span data-i18n="guide.troubleshooting.52">Minecraft 1.7.10 has no JNA on its classpath, so the fallback has nothing to bind to. Install the JNA Provider mod alongside Control Flex: it puts JNA 5.12.1 on the shared mod class loader, so every mod in the instance sees the same copy.</span>
-  </p>
-  <p>
-    <span data-i18n="guide.troubleshooting.53">Download <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider on CurseForge</a>, put the jar in the instance's <code>mods</code> folder, and start the game. No JVM arguments or launcher changes are needed.</span>
-  </p>
-  <p>
-    <span data-i18n="guide.troubleshooting.54">To verify, search <code>logs/latest.log</code> for <code>jnaprovider</code>: the line <code>com.sun.jna.Native visible: true</code> means the classes are in place and the JNA fallback can engage.</span>
-  </p>
-  <p class="small muted">
-    <span data-i18n="guide.troubleshooting.55">JNA Provider targets Forge 1.7.10 only; do not install it on 1.8.9 or newer, where Minecraft already ships JNA. If another mod in the pack already bundles JNA, you probably do not need a second copy.</span>
   </p>
 
   <h2 id="arch"><span data-i18n="guide.troubleshooting.library-load.arch.h2">Architecture Mismatch</span></h2>

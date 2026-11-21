@@ -243,7 +243,7 @@
         </p>
       </div>
     </li>
-    <li><span><b>On 1.7.10, do one extra step:</b> that Minecraft version ships no JNA, so the fallback has nothing to bind to — see the 1.7.10 section below.</span></li>
+    <li id="jna"><span><b>On MC 1.7.10, do one extra step:</b> download <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider</a> from CurseForge and put the jar in the instance's <code>mods</code> folder.</span></li>
     <li><span><b>To confirm which backend ran,</b> use the diagnostic switch at the end of this page and compare the two log lines.</span></li>
   </ol>
 
@@ -301,20 +301,6 @@
 
   <p class="small muted">
     <span>If you see this line, SAC blocked SDL3, not <code>gamepadjni.dll</code>.</span>
-  </p>
-
-  <h2 id="jna"><span>1.7.10: install JNA Provider</span></h2>
-  <p>
-    <span>Minecraft 1.7.10 has no JNA on its classpath, so the fallback has nothing to bind to. Install the JNA Provider mod alongside Control Flex: it puts JNA 5.12.1 on the shared mod class loader, so every mod in the instance sees the same copy.</span>
-  </p>
-  <p>
-    <span>Download <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider on CurseForge</a>, put the jar in the instance's <code>mods</code> folder, and start the game. No JVM arguments or launcher changes are needed.</span>
-  </p>
-  <p>
-    <span>To verify, search <code>logs/latest.log</code> for <code>jnaprovider</code>: the line <code>com.sun.jna.Native visible: true</code> means the classes are in place and the JNA fallback can engage.</span>
-  </p>
-  <p class="small muted">
-    <span>JNA Provider targets Forge 1.7.10 only; do not install it on 1.8.9 or newer, where Minecraft already ships JNA. If another mod in the pack already bundles JNA, you probably do not need a second copy.</span>
   </p>
 
   <h2 id="arch"><span>Architecture Mismatch</span></h2>

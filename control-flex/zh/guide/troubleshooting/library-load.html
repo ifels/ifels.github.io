@@ -243,7 +243,7 @@
         </p>
       </div>
     </li>
-    <li><span><b>1.7.10 要多做一步：</b>这一版 Minecraft 不带 JNA，回退没有东西可绑 —— 见下面的 1.7.10 小节。</span></li>
+    <li id="jna"><span><b>MC 1.7.10 要多做一步：</b>从 CurseForge 下载 <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider</a>，把 jar 放进实例的 <code>mods</code> 目录</span></li>
     <li><span><b>想确认实际走的是哪条后端，</b>用本页末尾的诊断开关，对比两行日志。</span></li>
   </ol>
 
@@ -301,20 +301,6 @@
 
   <p class="small muted">
     <span>看到这一行，说明被拦的是 SDL3，不是 <code>gamepadjni.dll</code>。</span>
-  </p>
-
-  <h2 id="jna"><span>1.7.10：安装 JNA Provider</span></h2>
-  <p>
-    <span>Minecraft 1.7.10 的 classpath 上没有 JNA，回退没有东西可绑。请和 Control Flex 一起安装 JNA Provider 模组：它把 JNA 5.12.1 放进共享的模组类加载器，实例里的所有模组看到的是同一份。</span>
-  </p>
-  <p>
-    <span>从 CurseForge 下载 <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider</a>，把 jar 放进实例的 <code>mods</code> 目录，然后启动游戏即可。不需要改 JVM 参数或启动器设置。</span>
-  </p>
-  <p>
-    <span>想确认是否生效，在 <code>logs/latest.log</code> 里搜 <code>jnaprovider</code>：出现 <code>com.sun.jna.Native visible: true</code>，就说明类已经就位，JNA 回退可以接管。</span>
-  </p>
-  <p class="small muted">
-    <span>JNA Provider 只面向 Forge 1.7.10；1.8.9 及更新版本的 Minecraft 已自带 JNA，不要装。如果整合包里已有其他模组内嵌了 JNA，通常也不需要再放第二份。</span>
   </p>
 
   <h2 id="arch"><span>架构不匹配</span></h2>
