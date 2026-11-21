@@ -109,13 +109,7 @@
     </p>
   </div>
 
-  <h3><span data-i18n="guide.troubleshooting.42">From 0.9 (in development): the JNA fallback handles it</span></h3>
-
-  <div class="callout warn">
-    <p>
-      <span data-i18n="guide.troubleshooting.library-load.dev-note"><b>0.9 is still in development and has not been released.</b> The automatic fallback described here ships only with Control Flex 0.9 and newer. Until 0.9 is out, 0.8.9 and older still have the JNI backend only — turning SAC off is the only workaround.</span>
-    </p>
-  </div>
+  <h3><span data-i18n="guide.troubleshooting.42">From 0.9: the JNA fallback handles it</span></h3>
 
   <p>
     <span data-i18n="guide.troubleshooting.43">Starting with Control Flex 0.9, the bundled <code>cfx-gamepadjni</code> carries two independent backends for the same SDL3 gamepad API: the JNI bridge (<code>gamepadjni.dll</code>, built by this project) and a JNA backend that calls SDL3 directly by symbol name. One JAR, one public API, no setting to change.</span>
@@ -210,21 +204,18 @@
     <span data-i18n="guide.troubleshooting.library-load.libs.p4">If you see this line, SAC blocked SDL3, not <code>gamepadjni.dll</code>.</span>
   </p>
 
-  <h2 id="jna"><span data-i18n="guide.troubleshooting.51">1.7.10: attach a JNA yourself</span></h2>
+  <h2 id="jna"><span data-i18n="guide.troubleshooting.51">1.7.10: install JNA Provider</span></h2>
   <p>
-    <span data-i18n="guide.troubleshooting.52">Minecraft 1.7.10 has no JNA on its classpath, so the fallback cannot engage even once 0.9 is out. <code>-Djna.library.path</code> does not fix this — that property tells JNA where native libraries are, and it is only read after JNA's own classes are already loaded.</span>
+    <span data-i18n="guide.troubleshooting.52">Minecraft 1.7.10 has no JNA on its classpath, so the fallback has nothing to bind to. Install the JNA Provider mod alongside Control Flex: it puts JNA 5.12.1 on the shared mod class loader, so every mod in the instance sees the same copy.</span>
   </p>
   <p>
-    <span data-i18n="guide.troubleshooting.53">On the Java 8 runtime that 1.7.10 uses, put a JNA jar where the game class loader can see it:</span>
+    <span data-i18n="guide.troubleshooting.53">Download <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider on CurseForge</a>, put the jar in the instance's <code>mods</code> folder, and start the game. No JVM arguments or launcher changes are needed.</span>
   </p>
-
-  <pre><code>-Xbootclasspath/a:C:\path\to\jna-5.12.1.jar</code></pre>
-
   <p>
-    <span data-i18n="guide.troubleshooting.54">Prism, HMCL and the vanilla launcher all accept that in their JVM arguments field. Keep the path absolute. The option exists only up to Java 8: a 1.7.10 instance started on Java 9+ rejects it, and the jar has to go on the launcher's class path instead.</span>
+    <span data-i18n="guide.troubleshooting.54">To verify, search <code>logs/latest.log</code> for <code>jnaprovider</code>: the line <code>com.sun.jna.Native visible: true</code> means the classes are in place and the JNA fallback can engage.</span>
   </p>
   <p class="small muted">
-    <span data-i18n="guide.troubleshooting.55">Any JNA 5.x release works (it is Java 8 bytecode); the core jar is enough, <code>jna-platform</code> is not needed. If JNA cannot unpack its own <code>jnidispatch</code>, point <code>-Djna.boot.library.path</code> at the folder containing <code>jnidispatch.dll</code>.</span>
+    <span data-i18n="guide.troubleshooting.55">JNA Provider targets Forge 1.7.10 only; do not install it on 1.8.9 or newer, where Minecraft already ships JNA. If another mod in the pack already bundles JNA, you probably do not need a second copy.</span>
   </p>
 
   <h2 id="arch"><span data-i18n="guide.troubleshooting.library-load.arch.h2">Architecture Mismatch</span></h2>

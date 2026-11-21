@@ -208,13 +208,7 @@
     </p>
   </div>
 
-  <h3><span>0.9 起（开发中）：自动改用 JNA</span></h3>
-
-  <div class="callout warn">
-    <p>
-      <span><b>0.9 仍在开发中，尚未发布。</b>下面这套自动回退只随 Control Flex 0.9 及之后的版本提供。在 0.9 发布之前，0.8.9 及更早版本仍然只有 JNI 一条后端 —— 关闭 SAC 是唯一的临时办法。</span>
-    </p>
-  </div>
+  <h3><span>0.9 起：自动改用 JNA</span></h3>
 
   <p>
     <span>从 Control Flex 0.9 起，随包的 <code>cfx-gamepadjni</code> 在同一个 JAR 里带了两套独立后端：JNI（<code>gamepadjni.dll</code>，由 Control Flex 自己编译）和按符号名直接调用 SDL3 的 JNA。一个 JAR、一套公开 API，不需要改任何设置。</span>
@@ -238,7 +232,7 @@
 
   <h3><span>你该做什么</span></h3>
   <ol>
-    <li><span><b>0.9 发布后，更新到 Control Flex 0.9 或更新版本。</b>0.8.9 及更早只有一条后端，被 SAC 拦下就等于完全没有手柄，部分版本还会崩溃。在 0.9 发布之前，关闭 SAC 是唯一的临时办法 —— 具体步骤见<a href="https://support.microsoft.com/zh-cn/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">微软官方：关闭智能应用控制</a>。</span>
+    <li><span><b>更新到 Control Flex 0.9 或更新版本。</b>0.8.9 及更早只有一条后端，被 SAC 拦下就等于完全没有手柄，部分版本还会崩溃。这些旧版本上关闭 SAC 仍是唯一的临时办法 —— 具体步骤见<a href="https://support.microsoft.com/zh-cn/windows/security/windows-security/app-browser-control-in-the-windows-security-app#bkmk_smart-app-control" target="_blank" rel="noopener">微软官方：关闭智能应用控制</a>。</span>
 
       <div class="callout danger">
         <p>
@@ -309,21 +303,18 @@
     <span>看到这一行，说明被拦的是 SDL3，不是 <code>gamepadjni.dll</code>。</span>
   </p>
 
-  <h2 id="jna"><span>1.7.10：自己挂一个 JNA</span></h2>
+  <h2 id="jna"><span>1.7.10：安装 JNA Provider</span></h2>
   <p>
-    <span>Minecraft 1.7.10 的 classpath 上没有 JNA，所以即使 0.9 发布，回退也无法生效。<code>-Djna.library.path</code> 解决不了这个问题 —— 那个属性只是告诉 JNA 原生库在哪，而且要在 JNA 的类已经加载之后才会读。</span>
+    <span>Minecraft 1.7.10 的 classpath 上没有 JNA，回退没有东西可绑。请和 Control Flex 一起安装 JNA Provider 模组：它把 JNA 5.12.1 放进共享的模组类加载器，实例里的所有模组看到的是同一份。</span>
   </p>
   <p>
-    <span>在 1.7.10 使用的 Java 8 上，把 JNA 的 jar 放到游戏类加载器能看见的位置：</span>
+    <span>从 CurseForge 下载 <a href="https://www.curseforge.com/minecraft/mc-mods/jna-provider" target="_blank" rel="noopener">JNA Provider</a>，把 jar 放进实例的 <code>mods</code> 目录，然后启动游戏即可。不需要改 JVM 参数或启动器设置。</span>
   </p>
-
-  <pre><code>-Xbootclasspath/a:C:\path\to\jna-5.12.1.jar</code></pre>
-
   <p>
-    <span>Prism、HMCL 和官方启动器都接受把它写进 JVM 参数。路径要用绝对路径。这个选项只存在到 Java 8：用 Java 9+ 启动的 1.7.10 会直接拒绝，只能把 jar 放进启动器的 classpath。</span>
+    <span>想确认是否生效，在 <code>logs/latest.log</code> 里搜 <code>jnaprovider</code>：出现 <code>com.sun.jna.Native visible: true</code>，就说明类已经就位，JNA 回退可以接管。</span>
   </p>
   <p class="small muted">
-    <span>任意 JNA 5.x 版本都可以（都是 Java 8 字节码）；核心 jar 就够，不需要 <code>jna-platform</code>。如果 JNA 解压不出自己的 <code>jnidispatch</code>，再用 <code>-Djna.boot.library.path</code> 指向存放 <code>jnidispatch.dll</code> 的目录。</span>
+    <span>JNA Provider 只面向 Forge 1.7.10；1.8.9 及更新版本的 Minecraft 已自带 JNA，不要装。如果整合包里已有其他模组内嵌了 JNA，通常也不需要再放第二份。</span>
   </p>
 
   <h2 id="arch"><span>架构不匹配</span></h2>
