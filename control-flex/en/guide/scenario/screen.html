@@ -173,6 +173,13 @@
   <p>
     <span>Open Control Flex settings (<span class="kbd">F9</span>, or <span class="kbd">Back</span> + <span class="kbd">Start</span> on the pad), then <b>Key Mapping → Screen Layer Mapping</b>. Scroll past the binding rows to <b>Minecraft Builtin</b>: three cards — ChatScreen, Inventory, Creative Inventory.</span>
   </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/screen-layer-mappings.png" alt="Screen Layer Mapping page with the Minecraft Builtin and Specific Screen Mappings sections" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>Screen Layer Mapping: the global rows, the three <b>Minecraft Builtin</b> cards, and — further down — <b>Specific Screen Mappings</b>, which holds the pages you added yourself.</span>
+    </figcaption>
+  </figure>
   <p>
     <span>Click <b>Inventory</b> or <b>Creative Inventory</b> to open that page. It uses the same three tabs as a mod screen:</span>
   </p>
@@ -185,6 +192,13 @@
   <p>
     <span><b>Hide inactive</b> (bottom bar, on by default) trims the list to actions that can actually fire on this page — built-in GUI actions plus the keys this screen's own mod adds. Turn it off to see every action on the Screen layer, which is how you pull another mod's action into this page.</span>
   </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/inventory-screen-bindings.png" alt="The InventoryScreen page with the three per-screen tabs and the action table" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>The <b>Inventory</b> page: cursor style and simulated wheel speed on top, the three tabs below, then the Action / Controller / Mode table with <b>Hide inactive</b> in the bottom bar.</span>
+    </figcaption>
+  </figure>
   <p>
     <span>Chat is the exception: the <b>ChatScreen</b> card opens the dedicated chat page instead of the three tabs — layout, font, card size, keyboard style, and chat-only binds for focus, send history and quick text.</span>
   </p>
@@ -193,10 +207,34 @@
   <p>
     <span>A mod screen needs one extra step so Control Flex knows which class to attach the table to.</span>
   </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/mod-adaptation.png" alt="Mod Adaptation mod list with search, adaptation filter, and a count badge per mod" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Mod Adaptation</b> lists every mod Control Flex has a config for. The badge on the right counts the screens that mod already has an entry for.</span>
+    </figcaption>
+  </figure>
+
   <ol>
     <li><span>Open the mod's GUI once in-game, then close it. Control Flex records it in a recent-pages list (up to 50).</span></li>
-    <li><span>Go to <b>Mod Adaptation</b>, pick the mod, and switch to its <b>Screen Adaptation</b> tab.</span></li>
-    <li><span>At the bottom, choose <b>+ Add Screen Adaptation</b>. Tick the page — <b>Only this mod</b> narrows the list — then press <b>Add</b>.</span></li>
+    <li>
+      <span>Go to <b>Mod Adaptation</b>, pick the mod, and switch to its <b>Screen Adaptation</b> tab.</span>
+      <figure class="shot">
+        <img src="../../../assets/img/en/jei-adaptation.png" alt="A mod's page with the Screen Adaptation tab open and the Add Screen Adaptation button at the bottom" loading="lazy" width="2880" height="1800">
+        <figcaption>
+          <span>Screen Adaptation starts out empty; the button to add one is pinned to the bottom of the page.</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <span>At the bottom, choose <b>+ Add Screen Adaptation</b>. Tick the page — <b>Only this mod</b> narrows the list — then press <b>Add</b>.</span>
+      <figure class="shot">
+        <img src="../../../assets/img/en/jei-screen-bindings.png" alt="Add Screen Adaptation dialog listing recently opened pages with Only this mod checked" loading="lazy" width="2880" height="1800">
+        <figcaption>
+          <span>The picker lists recently opened pages, newest first. Tick the target, then press <b>Add</b>; <b>Scan</b> tries to attribute entries the list cannot place.</span>
+        </figcaption>
+      </figure>
+    </li>
     <li><span>Open the new card and use <b>Layer Mapping for This Screen</b>: same columns, same Reset / Clear / Save as above.</span></li>
   </ol>
   <p>
@@ -205,22 +243,6 @@
   <p>
     <span>Once an entry exists it also shows up at the bottom of <b>Screen Layer Mapping</b> under <b>Specific Screen Mappings</b>, carrying a <b>User</b> tag once your edits differ from the shipped config, so you can reopen it without walking through Mod Adaptation again.</span>
   </p>
-
-  <h2 id="example"><span>Worked Example: Quick Move Only in the Inventory</span></h2>
-  <p>
-    <span>Say <span class="kbd">X</span> should quick-move the hovered stack while the inventory is open, and keep its in-game job everywhere else.</span>
-  </p>
-  <ol>
-    <li><span>Go to <b>Key Mapping → Screen Layer Mapping → Minecraft Builtin → Inventory</b>.</span></li>
-    <li><span>Find <b>Quick Move (Shift+Click)</b> under Container Actions, click its Controller cell, and press <span class="kbd">X</span>.</span></li>
-    <li><span>If <span class="kbd">X</span> is already bound to another action on the global Screen layer (for example GUI Press), <b>Clear</b> that action here — one button should not hit two actions on the same page.</span></li>
-    <li><span><b>Save</b>. <span class="kbd">X</span> now quick-moves only in <code>InventoryScreen</code>; its in-game binding is untouched.</span></li>
-  </ol>
-  <div class="callout tip">
-    <p>
-      <span>To undo, use <b>Reset</b> on the row (copies the global value back) or <b>⋮ → Reset this Screen Config</b> to drop the whole page.</span>
-    </p>
-  </div>
 
   <h2 id="extras"><span>Per-Page Extras</span></h2>
   <div class="table-wrap">
