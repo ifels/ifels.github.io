@@ -87,6 +87,15 @@
     ]
   },
   {
+    "label": "nav.scenario-guides",
+    "items": [
+      {
+        "href": "guide/scenario/screen.html",
+        "key": "nav.scenario-screen"
+      }
+    ]
+  },
+  {
     "label": "nav.platforms-and-versions",
     "items": [
       {

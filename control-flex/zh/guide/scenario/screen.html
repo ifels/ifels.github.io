@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为 Screen 配置按键 · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/guide/scenario/screen.html", "zh": "/control-flex/zh/guide/scenario/screen.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="zh")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/zh/guide/scenario/screen.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/guide/scenario/screen.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/guide/scenario/screen.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/guide/scenario/screen.html">
+<meta property="og:title" content="为 Screen 配置按键 · Control Flex Wiki">
+<meta property="og:locale" content="zh">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/guide/scenario/screen.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <div class="nav-group">
+      <a href="/control-flex/zh/index.html">首页</a>
+      <a href="/control-flex/zh/guide/concepts.html">概念</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">玩家指南</div>
+      <a href="/control-flex/zh/guide/getting-started.html">快速上手</a>
+      <a href="/control-flex/zh/guide/features.html">功能详解</a>
+      <div class="nav-sub">
+        <a href="/control-flex/zh/guide/feature/layers.html">七层按键架构</a>
+        <a href="/control-flex/zh/guide/feature/trigger-modes.html">触发模式</a>
+        <a href="/control-flex/zh/guide/feature/combo-keys.html">组合键</a>
+        <a href="/control-flex/zh/guide/feature/radial-menus.html">径向菜单</a>
+        <a href="/control-flex/zh/guide/feature/analog-movement.html">模拟移动</a>
+        <a href="/control-flex/zh/guide/feature/camera.html">视角控制</a>
+        <a href="/control-flex/zh/guide/feature/cursor.html">光标与界面操作</a>
+        <a href="/control-flex/zh/guide/feature/rumble.html">震动反馈</a>
+        <a href="/control-flex/zh/guide/feature/virtual-kbm.html">虚拟键鼠</a>
+        <a href="/control-flex/zh/guide/feature/splitscreen.html">分屏双人</a>
+        <a href="/control-flex/zh/guide/feature/mod-adaptation.html">模组适配</a>
+        <a href="/control-flex/zh/guide/feature/screen-menu.html">界面菜单</a>
+        <a href="/control-flex/zh/guide/feature/guide-hud.html">游戏内指南</a>
+      </div>
+      <a href="/control-flex/zh/guide/settings.html">设置与键位</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">场景配置</div>
+      <a href="/control-flex/zh/guide/scenario/screen.html">为 Screen 配置按键</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">平台与版本</div>
+      <a href="/control-flex/zh/guide/platforms.html">平台支持</a>
+      <a href="/control-flex/zh/guide/versions.html">MC 版本支持</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">模组兼容</div>
+      <a href="/control-flex/zh/mod-compat/index.html">概览</a>
+      <a href="/control-flex/zh/mod-compat/json.html">兼容配置 JSON</a>
+      <a href="/control-flex/zh/mod-compat/api/index.html">Control Flex API</a>
+      <div class="nav-sub">
+        <a href="/control-flex/zh/mod-compat/api/integration.html">接入与生命周期</a>
+        <a href="/control-flex/zh/mod-compat/api/interfaces.html">接口速查</a>
+        <a href="/control-flex/zh/mod-compat/api/implementations.html">官方实现</a>
+        <a href="/control-flex/zh/mod-compat/api/ecosystem.html">谁在用 API</a>
+      </div>
+      <a href="/control-flex/zh/mod-compat/manual.html">手动修改配置</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">整合包配置</div>
+      <a href="/control-flex/zh/modpack/index.html">配置与模板</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">问题排查</div>
+      <a href="/control-flex/zh/guide/troubleshooting.html">概览</a>
+      <a href="/control-flex/zh/guide/troubleshooting/library-load.html">库加载失败</a>
+      <a href="/control-flex/zh/guide/troubleshooting/not-detected.html">手柄未被识别</a>
+      <a href="/control-flex/zh/guide/troubleshooting/crash.html">启动崩溃</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">链接</div>
+      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置库 ↗</a>
+      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    </div>
+  </nav>
+</aside>
+<script>
+(function () {
+  var s = document.getElementById('sidebar');
+  var KEY = 'cfxSidebarScroll';
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    s.scrollTop = +saved || 0;
+  } else {
+    var here = location.pathname.split('/').pop();
+    var links = s.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href').split('/').pop() === here) {
+        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
+        break;
+      }
+    }
+  }
+  function save() {
+    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
+  }
+  var t;
+  s.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(save, 100);
+  }, { passive: true });
+  s.addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) save();
+  });
+})();
+</script>
+
+<main class="content">
+
+  <h1><span>为 Screen 配置按键</span></h1>
+  <p class="lead">
+    <span>一个按键往往不只干一件事。Screen 层已经把菜单输入和游戏内操作分开了；这一页再进一步：为某一个界面单独改键 —— 原版物品栏、创造模式物品栏，或者模组自己的界面 —— 而不影响同一个键在别处的行为。</span>
+  </p>
+
+  <h2 id="levels"><span>两层：全局与本页</span></h2>
+  <p>
+    <span>Screen 层的绑定分两步解析：<b>Screen 层</b>是所有界面共用的默认值；<b>本页层映射</b>挡在它前面，只在对应界面打开时生效。</span>
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>值来自哪里</span></th>
+          <th><span>实际触发什么</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>本页自己的表格里写了值</span></td>
+          <td><span>就用这个值。<b>清空</b>存的是「这一页不绑定」，同时也会挡住全局绑定，让它在这一页不再触发。</span></td>
+        </tr>
+        <tr>
+          <td><span>这一页没给这个动作写过值</span></td>
+          <td><span>用 Screen 层的全局绑定。</span></td>
+        </tr>
+        <tr>
+          <td><span>两边都没有</span></td>
+          <td><span>什么也不触发。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    <span>配置按界面类名归档，不按某一次打开的实例：每次打开物品栏都是同一个 <code>InventoryScreen</code>，每张 JEI 配方页都是同一个 <code>RecipesGui</code>。如果一个模组的两个页面用了不同的类，就要各加一条。</span>
+  </p>
+  <p class="small muted">
+    <span>这里只列 Screen 层的动作：光标、容器、GUI 动作，以及被归到 Screen 层的模组键。攻击、使用、丢弃这类游戏内绑定留在 Main 层 —— 物品栏里对应的操作是「快速移动」「取半」「选择」。</span>
+  </p>
+
+  <h2 id="builtin"><span>原版界面</span></h2>
+  <p>
+    <span>打开 Control Flex 设置（<span class="kbd">F9</span>，或手柄 <span class="kbd">Back</span> + <span class="kbd">Start</span>），进入<b>按键映射 → Screen 层映射</b>。滚过绑定列表，找到 <b>Minecraft Builtin</b>：三张卡片 —— ChatScreen、物品栏、创造模式物品栏。</span>
+  </p>
+  <p>
+    <span>点<b>物品栏</b>或<b>创造模式物品栏</b>进入对应页面。它和模组界面用的是同一套三个标签：</span>
+  </p>
+  <ol>
+    <li><span><b>本页层映射</b>列出这一页能触发的动作，按光标导航、容器操作、GUI 操作、选项切换分组。</span></li>
+    <li><span>点<b>手柄按键</b>格开始捕获，<span class="kbd">ESC</span> 取消；点<b>模式</b>在 点按 / 按住 / 轻点 / 长按 之间切换。</span></li>
+    <li><span><b>重置</b>把全局 Screen 层的值抄进这一行（全局也没有就清空）；<b>清空</b>让这个动作在这一页不绑定。</span></li>
+    <li><span><b>保存</b>保留本页改动，<b>取消</b>丢弃。右上角 <b>⋮</b> 菜单可以重置、禁用或删除整页配置。</span></li>
+  </ol>
+  <p>
+    <span><b>隐藏不生效动作</b>（底栏，默认勾选）只列这一页真能触发的动作 —— 内置 GUI 动作，加上这个界面所属模组自己的键。取消勾选会列出 Screen 层的全部动作，适合把别的模组的动作拉进这一页。</span>
+  </p>
+  <p>
+    <span>聊天是例外：<b>ChatScreen</b> 卡片打开的是聊天专用设置页，而不是三个标签 —— 布局、字体、卡片尺寸、键盘样式，以及只在聊天时生效的焦点、发送历史、快捷文本绑定。</span>
+  </p>
+
+  <h2 id="mods"><span>模组界面</span></h2>
+  <p>
+    <span>模组界面要多一步，Control Flex 才知道该把表格挂到哪个类上。</span>
+  </p>
+  <ol>
+    <li><span>先在游戏里打开一次这个模组的界面，再关掉。Control Flex 会把它记进「最近打开」列表（最多 50 条）。</span></li>
+    <li><span>进入<b>模组适配</b>，选中该模组，切到 <b>Screen 适配</b> 标签。</span></li>
+    <li><span>底部选 <b>+ 添加Screen 适配</b>，勾选目标页面（<b>仅当前模组</b>可以缩小列表），再按 <b>添加</b>。</span></li>
+    <li><span>打开新建的卡片，用 <b>本页层映射</b>配置：列和上面的 重置 / 清空 / 保存 完全一样。</span></li>
+  </ol>
+  <p>
+    <span>列表里找不到目标页面，就再打开一次 —— 列表只收你真的打开过的界面。没有归属的条目可以用 <b>扫描</b>补齐；已经有表格的页面会显示 <b>已适配</b>。</span>
+  </p>
+  <p>
+    <span>条目建好后，它也会出现在 <b>Screen 层映射</b>底部的 <b>特定 Screen 映射</b> 里；只要你的改动和随包配置不同，就会带上 <b>用户</b> 标记，以后不必再绕回模组适配。</span>
+  </p>
+
+  <h2 id="example"><span>示例：只让物品栏里的 X 做快速移动</span></h2>
+  <p>
+    <span>假设你希望 <span class="kbd">X</span> 在物品栏里快速移动指向的物品，在游戏里仍然保持原来的作用。</span>
+  </p>
+  <ol>
+    <li><span>进入<b>按键映射 → Screen 层映射 → Minecraft Builtin → 物品栏</b>。</span></li>
+    <li><span>在「容器操作」里找到<b>快速移动(Shift+点击)</b>，点它的手柄格，按下 <span class="kbd">X</span>。</span></li>
+    <li><span>如果 <span class="kbd">X</span> 在全局 Screen 层已经绑了别的动作（例如 GUI 确认 / 按下），先在这一页把那个动作<b>清空</b> —— 同一个键不该在一页上同时命中两个动作。</span></li>
+    <li><span><b>保存</b>。现在 <span class="kbd">X</span> 只在 <code>InventoryScreen</code> 里快速移动，游戏内绑定没有动。</span></li>
+  </ol>
+  <div class="callout tip">
+    <p>
+      <span>想撤销，对这一行按 <b>重置</b>（把全局值抄回来），或在 <b>⋮ → 重置该 Screen 设置</b> 里丢掉整页。</span>
+    </p>
+  </div>
+
+  <h2 id="extras"><span>本页的其他设置</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>标签</span></th>
+          <th><span>控制什么</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>本页摇杆模式</span></td>
+          <td><span>左右摇杆各自选 独立 / 径向路径 / 虚拟鼠标。标签上方还有光标样式和模拟滚轮速度 —— 这些设置只在当前界面打开时生效。</span></td>
+        </tr>
+        <tr>
+          <td><span>本页菜单</span></td>
+          <td><span>画在这个界面上的界面菜单，以及菜单槽位里的动作；见<a href="../feature/screen-menu.html">界面菜单</a>。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    <span>这些设置的原理见<a href="../feature/mod-adaptation.html">模组适配</a>与<a href="../feature/cursor.html">光标与界面操作</a>。</span>
+  </p>
+
+  <h2 id="storage"><span>配置存在哪</span></h2>
+  <p>
+    <span>本页改动同样是写时复制：随包和社区文件保持原样，改动落在 <code>config/controlflex/compat/user/</code> —— 原版界面是 <code>minecraft.json</code>，模组是 <code>&lt;modid&gt;.json</code>。重置或删除条目即可回到随包默认值。</span>
+  </p>
+  <p class="small muted">
+    <span>相关：Screen 层本身是什么见<a href="../feature/layers.html">七层按键架构</a>；摇杆规则和社区配置见<a href="../feature/mod-adaptation.html">模组适配</a>；本页菜单见<a href="../feature/screen-menu.html">界面菜单</a>。</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">报告问题 ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置 ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>
