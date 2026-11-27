@@ -1762,7 +1762,7 @@
   "compat.cases.nokey.tag.mod": "MiniHUD · 载具升级",
   "compat.cases.nokey.tag.kind": "虚拟键鼠",
   "compat.cases.more.h2": "没找到你的情况？",
-  "compat.cases.more.p": "先看<a href=\"../index.html\">模组兼容概览</a> —— 大多数「不按常理出牌」的模组，用那五级手段总能解决一步。那里也没有答案的话，去 <a href=\"https://github.com/ControlFlexMC/control-flex/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> 搜一下；附上 <code>latest.log</code>、游戏版本和模组列表的提问，一般一天内会有回复。",
+  "compat.cases.more.p": "先看<a href=\"../index.html\">模组兼容概览</a> —— 大多数「不按常理出牌」的模组，用那五级手段总能解决一步。那里也没有答案的话，去 <a href=\"https://github.com/ControlFlexMC/control-flex/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> 搜一下；附上 <code>latest.log</code>、游戏版本和模组列表，问题会更容易被定位。",
   "compat.case.back": "← 兼容案例",
   "compat.case.symptom.h2": "你会看到",
   "compat.case.cause.h2": "为什么会这样",
