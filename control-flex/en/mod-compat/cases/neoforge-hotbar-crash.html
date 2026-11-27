@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoForge 26.1: hotbar crash · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/neoforge-hotbar-crash.html", "zh": "/control-flex/zh/mod-compat/cases/neoforge-hotbar-crash.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="en")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/en/mod-compat/cases/neoforge-hotbar-crash.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/neoforge-hotbar-crash.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/neoforge-hotbar-crash.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/neoforge-hotbar-crash.html">
+<meta property="og:title" content="NeoForge 26.1: hotbar crash · Control Flex Wiki">
+<meta property="og:locale" content="en">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">English</span><a href="/control-flex/zh/mod-compat/cases/neoforge-hotbar-crash.html" hreflang="zh" lang="zh" data-set-lang="zh">中文</a></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <div class="nav-group">
+      <a href="/control-flex/en/index.html">Home</a>
+      <a href="/control-flex/en/guide/concepts.html">Concepts</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Player Guide</div>
+      <a href="/control-flex/en/guide/getting-started.html">Getting Started</a>
+      <a href="/control-flex/en/guide/features.html">Features</a>
+      <div class="nav-sub">
+        <a href="/control-flex/en/guide/feature/layers.html">Seven Layers</a>
+        <a href="/control-flex/en/guide/feature/trigger-modes.html">Trigger Modes</a>
+        <a href="/control-flex/en/guide/feature/combo-keys.html">Combo Keys</a>
+        <a href="/control-flex/en/guide/feature/radial-menus.html">Radial Menus</a>
+        <a href="/control-flex/en/guide/feature/analog-movement.html">Analog Movement</a>
+        <a href="/control-flex/en/guide/feature/camera.html">Camera Look</a>
+        <a href="/control-flex/en/guide/feature/cursor.html">Cursor &amp; GUI</a>
+        <a href="/control-flex/en/guide/feature/rumble.html">Rumble</a>
+        <a href="/control-flex/en/guide/feature/virtual-kbm.html">Virtual Keyboard &amp; Mouse</a>
+        <a href="/control-flex/en/guide/feature/splitscreen.html">Split-Screen Co-op</a>
+        <a href="/control-flex/en/guide/feature/mod-adaptation.html">Mod Adaptation</a>
+        <a href="/control-flex/en/guide/feature/screen-menu.html">Screen Menu</a>
+        <a href="/control-flex/en/guide/feature/guide-hud.html">In-Game Guide</a>
+      </div>
+      <a href="/control-flex/en/guide/settings.html">Settings &amp; Controls</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Scenario Guides</div>
+      <a href="/control-flex/en/guide/scenario/screen.html">Per-Screen Key Bindings</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Platforms &amp; Versions</div>
+      <a href="/control-flex/en/guide/platforms.html">Platform Support</a>
+      <a href="/control-flex/en/guide/versions.html">Minecraft Versions</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Mod Compatibility</div>
+      <a href="/control-flex/en/mod-compat/index.html">Overview</a>
+      <a href="/control-flex/en/mod-compat/cases/index.html">Compatibility Cases</a>
+      <a href="/control-flex/en/mod-compat/json.html">Compat JSON</a>
+      <a href="/control-flex/en/mod-compat/api/index.html">Control Flex API</a>
+      <div class="nav-sub">
+        <a href="/control-flex/en/mod-compat/api/integration.html">Integration</a>
+        <a href="/control-flex/en/mod-compat/api/interfaces.html">Interfaces</a>
+        <a href="/control-flex/en/mod-compat/api/implementations.html">Implementations</a>
+        <a href="/control-flex/en/mod-compat/api/ecosystem.html">Who Uses It</a>
+      </div>
+      <a href="/control-flex/en/mod-compat/manual.html">Manual Editing</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Modpack Config</div>
+      <a href="/control-flex/en/modpack/index.html">Config &amp; Templates</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Troubleshooting</div>
+      <a href="/control-flex/en/guide/troubleshooting.html">Overview</a>
+      <a href="/control-flex/en/guide/troubleshooting/library-load.html">Library Load Failures</a>
+      <a href="/control-flex/en/guide/troubleshooting/not-detected.html">Controller Not Detected</a>
+      <a href="/control-flex/en/guide/troubleshooting/crash.html">Crashes on Startup</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Links</div>
+      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community Configs ↗</a>
+      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    </div>
+  </nav>
+</aside>
+<script>
+(function () {
+  var s = document.getElementById('sidebar');
+  var KEY = 'cfxSidebarScroll';
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    s.scrollTop = +saved || 0;
+  } else {
+    var here = location.pathname.split('/').pop();
+    var links = s.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href').split('/').pop() === here) {
+        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
+        break;
+      }
+    }
+  }
+  function save() {
+    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
+  }
+  var t;
+  s.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(save, 100);
+  }, { passive: true });
+  s.addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) save();
+  });
+})();
+</script>
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← Compatibility Cases</span></a></p>
+
+  <h1><span>NeoForge 26.1: cycling the hotbar crashes the game</span></h1>
+  <p class="lead">
+    <span>The first L1/R1 press after joining a world closes the game outright. The crash report ends in <code>NoSuchMethodError</code> on <code>MouseScrollingEvent</code>: Control Flex 0.8.6 and older build the event with a constructor NeoForge no longer has.</span>
+  </p>
+
+  <h2 id="symptom"><span>What you see</span></h2>
+  <ul>
+    <li><span>It only happens in a world, and only on <b>previous / next hotbar slot</b> — around a minute after joining, once the world has fully loaded.</span></li>
+    <li><span>The rebind screen and the menus are unaffected.</span></li>
+    <li><span>The crash report contains <code>java.lang.NoSuchMethodError: 'void net.neoforged.neoforge.client.event.InputEvent$MouseScrollingEvent.&lt;init&gt;(…)'</code> and a frame at <code>NeoForgeInputDispatcher.postMouseScroll</code>.</span></li>
+  </ul>
+
+  <h2 id="cause"><span>Why it happens</span></h2>
+  <p>
+    <span>NeoForge 26.1 changed the constructor signature of <code>MouseScrollingEvent</code>. Control Flex 0.8.6 and older still call the previous one, so the class loads fine and only fails at the moment the hotbar action fires — which is why the game starts normally and dies on the button press.</span>
+  </p>
+
+  <h2 id="fix"><span>How to fix it</span></h2>
+  <ol>
+    <li><span>Update Control Flex to <b>0.8.7</b> or newer. There is nothing to configure afterwards.</span></li>
+    <li><span>If a modpack pins the version, clear the <b>previous / next hotbar slot</b> bindings on L1/R1 for now and set them again after the update — that single action is the only thing that crashes.</span></li>
+    <li><span>Still crashing on 0.8.7 or newer? Attach the full crash report and your NeoForge build to a new issue; this signature is loader-specific, so a new NeoForge release can move it again.</span></li>
+  </ol>
+
+  <h2 id="verify"><span>How to tell it worked</span></h2>
+  <p>
+    <span>Join a world, press L1/R1: the slot cycles and the game keeps running. <code>logs/latest.log</code> should have no <code>NoSuchMethodError</code> after the update.</span>
+  </p>
+
+  <h2 id="source"><span>Environment &amp; source</span></h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><span>Minecraft</span></td>
+          <td><span>26.1.2, NeoForge 26.1.2.93 and 26.1.2.97</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span>0.8.3 – 0.8.6.1 affected; fixed in 0.8.7</span></td>
+        </tr>
+        <tr>
+          <td><span>Source</span></td>
+          <td><a href="https://github.com/ControlFlexMC/control-flex/issues/7" target="_blank" rel="noopener">ControlFlexMC/control-flex#7 ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    <span>Related: <a href="../../guide/troubleshooting/crash.html">Crashes on Startup</a> for reading a crash report, <a href="../../guide/versions.html">Minecraft Versions</a> for what each build targets.</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">Report issues ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community configs ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>

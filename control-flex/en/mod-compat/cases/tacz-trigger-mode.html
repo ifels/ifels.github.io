@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TACZ: inspect and reload do nothing · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/tacz-trigger-mode.html", "zh": "/control-flex/zh/mod-compat/cases/tacz-trigger-mode.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="en")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/en/mod-compat/cases/tacz-trigger-mode.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/tacz-trigger-mode.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/tacz-trigger-mode.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/tacz-trigger-mode.html">
+<meta property="og:title" content="TACZ: inspect and reload do nothing · Control Flex Wiki">
+<meta property="og:locale" content="en">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">English</span><a href="/control-flex/zh/mod-compat/cases/tacz-trigger-mode.html" hreflang="zh" lang="zh" data-set-lang="zh">中文</a></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <div class="nav-group">
+      <a href="/control-flex/en/index.html">Home</a>
+      <a href="/control-flex/en/guide/concepts.html">Concepts</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Player Guide</div>
+      <a href="/control-flex/en/guide/getting-started.html">Getting Started</a>
+      <a href="/control-flex/en/guide/features.html">Features</a>
+      <div class="nav-sub">
+        <a href="/control-flex/en/guide/feature/layers.html">Seven Layers</a>
+        <a href="/control-flex/en/guide/feature/trigger-modes.html">Trigger Modes</a>
+        <a href="/control-flex/en/guide/feature/combo-keys.html">Combo Keys</a>
+        <a href="/control-flex/en/guide/feature/radial-menus.html">Radial Menus</a>
+        <a href="/control-flex/en/guide/feature/analog-movement.html">Analog Movement</a>
+        <a href="/control-flex/en/guide/feature/camera.html">Camera Look</a>
+        <a href="/control-flex/en/guide/feature/cursor.html">Cursor &amp; GUI</a>
+        <a href="/control-flex/en/guide/feature/rumble.html">Rumble</a>
+        <a href="/control-flex/en/guide/feature/virtual-kbm.html">Virtual Keyboard &amp; Mouse</a>
+        <a href="/control-flex/en/guide/feature/splitscreen.html">Split-Screen Co-op</a>
+        <a href="/control-flex/en/guide/feature/mod-adaptation.html">Mod Adaptation</a>
+        <a href="/control-flex/en/guide/feature/screen-menu.html">Screen Menu</a>
+        <a href="/control-flex/en/guide/feature/guide-hud.html">In-Game Guide</a>
+      </div>
+      <a href="/control-flex/en/guide/settings.html">Settings &amp; Controls</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Scenario Guides</div>
+      <a href="/control-flex/en/guide/scenario/screen.html">Per-Screen Key Bindings</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Platforms &amp; Versions</div>
+      <a href="/control-flex/en/guide/platforms.html">Platform Support</a>
+      <a href="/control-flex/en/guide/versions.html">Minecraft Versions</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Mod Compatibility</div>
+      <a href="/control-flex/en/mod-compat/index.html">Overview</a>
+      <a href="/control-flex/en/mod-compat/cases/index.html">Compatibility Cases</a>
+      <a href="/control-flex/en/mod-compat/json.html">Compat JSON</a>
+      <a href="/control-flex/en/mod-compat/api/index.html">Control Flex API</a>
+      <div class="nav-sub">
+        <a href="/control-flex/en/mod-compat/api/integration.html">Integration</a>
+        <a href="/control-flex/en/mod-compat/api/interfaces.html">Interfaces</a>
+        <a href="/control-flex/en/mod-compat/api/implementations.html">Implementations</a>
+        <a href="/control-flex/en/mod-compat/api/ecosystem.html">Who Uses It</a>
+      </div>
+      <a href="/control-flex/en/mod-compat/manual.html">Manual Editing</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Modpack Config</div>
+      <a href="/control-flex/en/modpack/index.html">Config &amp; Templates</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Troubleshooting</div>
+      <a href="/control-flex/en/guide/troubleshooting.html">Overview</a>
+      <a href="/control-flex/en/guide/troubleshooting/library-load.html">Library Load Failures</a>
+      <a href="/control-flex/en/guide/troubleshooting/not-detected.html">Controller Not Detected</a>
+      <a href="/control-flex/en/guide/troubleshooting/crash.html">Crashes on Startup</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Links</div>
+      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community Configs ↗</a>
+      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    </div>
+  </nav>
+</aside>
+<script>
+(function () {
+  var s = document.getElementById('sidebar');
+  var KEY = 'cfxSidebarScroll';
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    s.scrollTop = +saved || 0;
+  } else {
+    var here = location.pathname.split('/').pop();
+    var links = s.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href').split('/').pop() === here) {
+        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
+        break;
+      }
+    }
+  }
+  function save() {
+    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
+  }
+  var t;
+  s.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(save, 100);
+  }, { passive: true });
+  s.addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) save();
+  });
+})();
+</script>
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← Compatibility Cases</span></a></p>
+
+  <h1><span>TACZ: inspect and reload do nothing</span></h1>
+  <p class="lead">
+    <span>Aim and shoot respond, but inspect, reload and fire-select never fire. The controller is fine — those TACZ actions only react to a real keyboard press.</span>
+  </p>
+
+  <h2 id="symptom"><span>What you see</span></h2>
+  <ul>
+    <li><span>Aim and shoot work on L2 / R2, held down or tapped.</span></li>
+    <li><span>Inspect, reload, fire-select and melee do nothing — Press, Tap and Hold all behave the same.</span></li>
+    <li><span>The same button works for vanilla actions, and other mods react normally.</span></li>
+  </ul>
+
+  <h2 id="cause"><span>Why it happens</span></h2>
+  <p>
+    <span>TACZ does not read every action the same way. In its compatibility config each key declares a channel, and the channel decides whether a held controller binding can reach it.</span>
+  </p>
+  <ul>
+    <li><span><b>Polled</b> (<code>KeyMapping.isDown()</code>): shoot and aim. A held binding keeps the key down, which is exactly what TACZ polls — Hold works.</span></li>
+    <li><span><b>Event</b>: inspect, reload, fire-select, melee, zoom, interact, refit and crawl. The game sends these once, when the keyboard is actually pressed, and TACZ only reacts to that event.</span></li>
+  </ul>
+  <p>
+    <span>Tap, Long Press, Double Tap and Release never produce that press: Control Flex fires its action, TACZ never receives a keyboard PRESS, and nothing happens. Vanilla actions are unaffected because they poll their own key state, just like shoot and aim.</span>
+  </p>
+
+  <h2 id="fix"><span>How to fix it</span></h2>
+  <ol>
+    <li><span>Make sure the TACZ config is loaded: <b>Mod Adaptation</b> → pick TACZ → <b>⋮</b> (top right) → <b>Sync Configs</b>. Once it lands, TACZ's keys show up in Key Mapping.</span></li>
+    <li><span>Open the action and change <b>Mode</b> to <b>Press</b> or <b>Hold</b>. Press fires once on the button down; Hold keeps the key down and TACZ accepts that too.</span></li>
+    <li><span>Keep the Minecraft key bound. Inspect ships on <span class="kbd">H</span>, reload on <span class="kbd">R</span> — clearing it to Unbound leaves Control Flex with no key to send.</span></li>
+    <li><span>Save, then test in-game. If you just synced the config, restarting the world is the safest way to pick it up.</span></li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>Action</span></th>
+          <th><span>Default key</span></th>
+          <th><span>Channel</span></th>
+          <th><span>Controller mode</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>Shoot</span></td>
+          <td><span>Left mouse</span></td>
+          <td><span>Polled</span></td>
+          <td><span>Hold</span></td>
+        </tr>
+        <tr>
+          <td><span>Aim</span></td>
+          <td><span>Right mouse</span></td>
+          <td><span>Polled</span></td>
+          <td><span>Hold</span></td>
+        </tr>
+        <tr>
+          <td><span>Inspect</span></td>
+          <td><code>H</code></td>
+          <td><span>Event</span></td>
+          <td><span>Press or Hold</span></td>
+        </tr>
+        <tr>
+          <td><span>Reload</span></td>
+          <td><code>R</code></td>
+          <td><span>Event</span></td>
+          <td><span>Press or Hold</span></td>
+        </tr>
+        <tr>
+          <td><span>Fire select</span></td>
+          <td><code>G</code></td>
+          <td><span>Event</span></td>
+          <td><span>Press</span></td>
+        </tr>
+        <tr>
+          <td><span>Melee</span></td>
+          <td><code>V</code></td>
+          <td><span>Event</span></td>
+          <td><span>Press</span></td>
+        </tr>
+        <tr>
+          <td><span>Crawl</span></td>
+          <td><code>C</code></td>
+          <td><span>Event</span></td>
+          <td><span>Press (Hold with hold-to-crawl)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    <span>Zoom, interact and refit follow the same rule as the event rows: Press or Hold, never Tap / Long Press / Double Tap / Release.</span>
+  </p>
+
+  <div class="callout tip">
+    <p>
+      <span>The action's own <b>Important Tip</b> says this. Seeing “TACZ only fires on a keyboard PRESS” in the detail panel means the config is loaded and the rule applies — nothing to reinstall.</span>
+    </p>
+  </div>
+
+  <h2 id="verify"><span>How to tell it worked</span></h2>
+  <p>
+    <span>Set reload to Press and tap the button: the reload animation and sound start. Still silent? Reopen the row and check the Mode cell — a leftover Tap or Double Tap overrides the rest.</span>
+  </p>
+
+  <h2 id="source"><span>Environment &amp; source</span></h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><span>Mod</span></td>
+          <td><span>TACZ — Timeless &amp; Classics Guns: Zero (1.20.1 Forge community config)</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span>Any version with <b>Sync Configs</b>; the config ships through the community source</span></td>
+        </tr>
+        <tr>
+          <td><span>Source</span></td>
+          <td><a href="https://github.com/ControlFlexMC/control-flex/issues/9" target="_blank" rel="noopener">ControlFlexMC/control-flex#9 ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    <span>Related: <a href="../../guide/feature/trigger-modes.html">Trigger Modes</a> for every mode and its thresholds, <a href="../../guide/feature/mod-adaptation.html">Mod Adaptation</a> for Sync Configs.</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">Report issues ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community configs ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>

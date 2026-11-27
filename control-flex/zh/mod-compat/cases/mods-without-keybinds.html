@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模组没有键位可绑 · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/mods-without-keybinds.html", "zh": "/control-flex/zh/mod-compat/cases/mods-without-keybinds.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="zh")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/mods-without-keybinds.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/mods-without-keybinds.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/mods-without-keybinds.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/mods-without-keybinds.html">
+<meta property="og:title" content="模组没有键位可绑 · Control Flex Wiki">
+<meta property="og:locale" content="zh">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/mod-compat/cases/mods-without-keybinds.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <div class="nav-group">
+      <a href="/control-flex/zh/index.html">首页</a>
+      <a href="/control-flex/zh/guide/concepts.html">概念</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">玩家指南</div>
+      <a href="/control-flex/zh/guide/getting-started.html">快速上手</a>
+      <a href="/control-flex/zh/guide/features.html">功能详解</a>
+      <div class="nav-sub">
+        <a href="/control-flex/zh/guide/feature/layers.html">七层按键架构</a>
+        <a href="/control-flex/zh/guide/feature/trigger-modes.html">触发模式</a>
+        <a href="/control-flex/zh/guide/feature/combo-keys.html">组合键</a>
+        <a href="/control-flex/zh/guide/feature/radial-menus.html">径向菜单</a>
+        <a href="/control-flex/zh/guide/feature/analog-movement.html">模拟移动</a>
+        <a href="/control-flex/zh/guide/feature/camera.html">视角控制</a>
+        <a href="/control-flex/zh/guide/feature/cursor.html">光标与界面操作</a>
+        <a href="/control-flex/zh/guide/feature/rumble.html">震动反馈</a>
+        <a href="/control-flex/zh/guide/feature/virtual-kbm.html">虚拟键鼠</a>
+        <a href="/control-flex/zh/guide/feature/splitscreen.html">分屏双人</a>
+        <a href="/control-flex/zh/guide/feature/mod-adaptation.html">模组适配</a>
+        <a href="/control-flex/zh/guide/feature/screen-menu.html">界面菜单</a>
+        <a href="/control-flex/zh/guide/feature/guide-hud.html">游戏内指南</a>
+      </div>
+      <a href="/control-flex/zh/guide/settings.html">设置与键位</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">场景配置</div>
+      <a href="/control-flex/zh/guide/scenario/screen.html">为 Screen 配置按键</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">平台与版本</div>
+      <a href="/control-flex/zh/guide/platforms.html">平台支持</a>
+      <a href="/control-flex/zh/guide/versions.html">MC 版本支持</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">模组兼容</div>
+      <a href="/control-flex/zh/mod-compat/index.html">概览</a>
+      <a href="/control-flex/zh/mod-compat/cases/index.html">兼容案例</a>
+      <a href="/control-flex/zh/mod-compat/json.html">兼容配置 JSON</a>
+      <a href="/control-flex/zh/mod-compat/api/index.html">Control Flex API</a>
+      <div class="nav-sub">
+        <a href="/control-flex/zh/mod-compat/api/integration.html">接入与生命周期</a>
+        <a href="/control-flex/zh/mod-compat/api/interfaces.html">接口速查</a>
+        <a href="/control-flex/zh/mod-compat/api/implementations.html">官方实现</a>
+        <a href="/control-flex/zh/mod-compat/api/ecosystem.html">谁在用 API</a>
+      </div>
+      <a href="/control-flex/zh/mod-compat/manual.html">手动修改配置</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">整合包配置</div>
+      <a href="/control-flex/zh/modpack/index.html">配置与模板</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">问题排查</div>
+      <a href="/control-flex/zh/guide/troubleshooting.html">概览</a>
+      <a href="/control-flex/zh/guide/troubleshooting/library-load.html">库加载失败</a>
+      <a href="/control-flex/zh/guide/troubleshooting/not-detected.html">手柄未被识别</a>
+      <a href="/control-flex/zh/guide/troubleshooting/crash.html">启动崩溃</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">链接</div>
+      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置库 ↗</a>
+      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    </div>
+  </nav>
+</aside>
+<script>
+(function () {
+  var s = document.getElementById('sidebar');
+  var KEY = 'cfxSidebarScroll';
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    s.scrollTop = +saved || 0;
+  } else {
+    var here = location.pathname.split('/').pop();
+    var links = s.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href').split('/').pop() === here) {
+        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
+        break;
+      }
+    }
+  }
+  function save() {
+    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
+  }
+  var t;
+  s.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(save, 100);
+  }, { passive: true });
+  s.addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) save();
+  });
+})();
+</script>
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← 兼容案例</span></a></p>
+
+  <h1><span>模组根本没有键位可绑</span></h1>
+  <p class="lead">
+    <span>有些模组从不注册 KeyMapping —— MiniHUD 就是典型；还有些把功能藏在「双击某个键」里，比如载具升级的双击 E。这两类在动作列表里都找不到，只能直接注入真实按键。</span>
+  </p>
+
+  <h2 id="symptom"><span>你会看到</span></h2>
+  <ul>
+    <li><span>MiniHUD 用键盘能开关，但<b>按键映射</b>和<b>模组适配</b>里压根没有它的条目。</span></li>
+    <li><span>载具升级（Vehicle Upgrade）双击 <span class="kbd">E</span> 会打开玩家背包；只绑一次 <span class="kbd">E</span> 复现不出来。</span></li>
+    <li><span>其他有正常键位的模组都能列出、也都能用。</span></li>
+  </ul>
+
+  <h2 id="cause"><span>为什么会这样</span></h2>
+  <p>
+    <span>自动发现只看注册了 Minecraft <code>KeyMapping</code> 的模组。一个直接读原始键盘输入、或者自己数「两次按下的间隔」的模组，没有东西可以列给 Control Flex；而手柄按一次，对它来说也只是一次按键事件。</span>
+  </p>
+
+  <h2 id="fix"><span>怎么解决</span></h2>
+  <ol>
+    <li><span>在<b>按键映射</b>里找到<b>虚拟键鼠</b>区域，点添加，先按下要注入的物理键 —— MiniHUD 是 <span class="kbd">H</span>，载具升级是 <span class="kbd">E</span>。</span></li>
+    <li><span>在需要的层（一般是 Main）给这条虚拟键绑手柄键，并确认该层已启用 —— 虚拟键鼠条目按层生效。</span></li>
+    <li><span>MiniHUD 用 <b>Press</b> 或 <b>Hold</b> 就够。双击类功能把<b>模式</b>设为 <b>Double Press</b> 或 <b>Double Tap</b>，让两次按下落在同一个窗口里。</span></li>
+    <li><span>如果模组只在某个界面里响应（背包、容器、模组自己的 GUI），把绑定放到 <b>Screen</b> 层，或者给那个界面加一条界面适配。</span></li>
+  </ol>
+
+  <div class="callout tip">
+    <p>
+      <span>虚拟键发出的是真实按键，所以它也会触发这个键原本的功能。同一个手柄键上叠了两条绑定，就分到不同层 —— 详见<a href="../../guide/feature/virtual-kbm.html">虚拟键鼠</a>。</span>
+    </p>
+  </div>
+
+  <h2 id="verify"><span>怎么确认好了</span></h2>
+  <p>
+    <span>按一下手柄，看模组有没有反应，而不是看 Control Flex：MiniHUD 的叠加层应切换，或在坐骑上双击后背包弹出。没动静就先确认条目在你当前所在的层上已启用。</span>
+  </p>
+
+  <h2 id="source"><span>环境与来源</span></h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><span>模组</span></td>
+          <td><span>MiniHUD（无键位）、Vehicle Upgrade by Fuzs（双击 E）</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span>虚拟键 0.8.7 起，双击类模式 0.8.8 起</span></td>
+        </tr>
+        <tr>
+          <td><span>来源</span></td>
+          <td><a href="https://github.com/ControlFlexMC/control-flex/issues/5" target="_blank" rel="noopener">ControlFlexMC/control-flex#5 ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    <span>相关：<a href="../../guide/feature/virtual-kbm.html">虚拟键鼠</a>、<a href="../../guide/feature/trigger-modes.html">触发模式</a>、<a href="../../guide/scenario/screen.html">为 Screen 配置按键</a>。</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">报告问题 ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置 ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>

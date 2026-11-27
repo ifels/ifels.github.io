@@ -799,6 +799,12 @@ figure.shot figcaption {
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
 }
 
+/* the case list reads better as one full-width row per entry */
+.cards.cards-1 {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 .card {
   position: relative;
   display: block;
@@ -827,6 +833,15 @@ a.card:hover {
   font-weight: 700;
   font-size: 13px;
 }
+
+/* tag row inside a case card */
+.card .case-tags {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.card .case-tags .badge { margin-right: 0; }
 
 .card.plain { transition: none; box-shadow: var(--shadow-card); }
 .card.plain:hover { transform: none; box-shadow: var(--shadow-card); border-color: var(--line); }

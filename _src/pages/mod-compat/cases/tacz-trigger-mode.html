@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+{{HEAD_META}}
+<link rel="stylesheet" href="{{ROOT}}assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  {{LANGSWITCH}}
+</header>
+
+<div class="layout">
+{{SIDEBAR}}
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span data-i18n="compat.case.back">← Compatibility Cases</span></a></p>
+
+  <h1><span data-i18n="compat.case.tacz.h1">TACZ: inspect and reload do nothing</span></h1>
+  <p class="lead">
+    <span data-i18n="compat.case.tacz.lead">Aim and shoot respond, but inspect, reload and fire-select never fire. The controller is fine — those TACZ actions only react to a real keyboard press.</span>
+  </p>
+
+  <h2 id="symptom"><span data-i18n="compat.case.symptom.h2">What you see</span></h2>
+  <ul>
+    <li><span data-i18n="compat.case.tacz.s1">Aim and shoot work on L2 / R2, held down or tapped.</span></li>
+    <li><span data-i18n="compat.case.tacz.s2">Inspect, reload, fire-select and melee do nothing — Press, Tap and Hold all behave the same.</span></li>
+    <li><span data-i18n="compat.case.tacz.s3">The same button works for vanilla actions, and other mods react normally.</span></li>
+  </ul>
+
+  <h2 id="cause"><span data-i18n="compat.case.cause.h2">Why it happens</span></h2>
+  <p>
+    <span data-i18n="compat.case.tacz.c1">TACZ does not read every action the same way. In its compatibility config each key declares a channel, and the channel decides whether a held controller binding can reach it.</span>
+  </p>
+  <ul>
+    <li><span data-i18n="compat.case.tacz.c2"><b>Polled</b> (<code>KeyMapping.isDown()</code>): shoot and aim. A held binding keeps the key down, which is exactly what TACZ polls — Hold works.</span></li>
+    <li><span data-i18n="compat.case.tacz.c3"><b>Event</b>: inspect, reload, fire-select, melee, zoom, interact, refit and crawl. The game sends these once, when the keyboard is actually pressed, and TACZ only reacts to that event.</span></li>
+  </ul>
+  <p>
+    <span data-i18n="compat.case.tacz.c4">Tap, Long Press, Double Tap and Release never produce that press: Control Flex fires its action, TACZ never receives a keyboard PRESS, and nothing happens. Vanilla actions are unaffected because they poll their own key state, just like shoot and aim.</span>
+  </p>
+
+  <h2 id="fix"><span data-i18n="compat.case.fix.h2">How to fix it</span></h2>
+  <ol>
+    <li><span data-i18n="compat.case.tacz.f1">Make sure the TACZ config is loaded: <b>Mod Adaptation</b> → pick TACZ → <b>⋮</b> (top right) → <b>Sync Configs</b>. Once it lands, TACZ's keys show up in Key Mapping.</span></li>
+    <li><span data-i18n="compat.case.tacz.f2">Open the action and change <b>Mode</b> to <b>Press</b> or <b>Hold</b>. Press fires once on the button down; Hold keeps the key down and TACZ accepts that too.</span></li>
+    <li><span data-i18n="compat.case.tacz.f3">Keep the Minecraft key bound. Inspect ships on <span class="kbd">H</span>, reload on <span class="kbd">R</span> — clearing it to Unbound leaves Control Flex with no key to send.</span></li>
+    <li><span data-i18n="compat.case.tacz.f4">Save, then test in-game. If you just synced the config, restarting the world is the safest way to pick it up.</span></li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-i18n="compat.case.tacz.col.action">Action</span></th>
+          <th><span data-i18n="compat.case.tacz.col.key">Default key</span></th>
+          <th><span data-i18n="compat.case.tacz.col.channel">Channel</span></th>
+          <th><span data-i18n="compat.case.tacz.col.mode">Controller mode</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.shoot">Shoot</span></td>
+          <td><span data-i18n="compat.case.tacz.key.lmb">Left mouse</span></td>
+          <td><span data-i18n="compat.case.tacz.ch.polled">Polled</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.hold">Hold</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.aim">Aim</span></td>
+          <td><span data-i18n="compat.case.tacz.key.rmb">Right mouse</span></td>
+          <td><span data-i18n="compat.case.tacz.ch.polled">Polled</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.hold">Hold</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.inspect">Inspect</span></td>
+          <td><code>H</code></td>
+          <td><span data-i18n="compat.case.tacz.ch.event">Event</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.presshold">Press or Hold</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.reload">Reload</span></td>
+          <td><code>R</code></td>
+          <td><span data-i18n="compat.case.tacz.ch.event">Event</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.presshold">Press or Hold</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.fire">Fire select</span></td>
+          <td><code>G</code></td>
+          <td><span data-i18n="compat.case.tacz.ch.event">Event</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.press">Press</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.melee">Melee</span></td>
+          <td><code>V</code></td>
+          <td><span data-i18n="compat.case.tacz.ch.event">Event</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.press">Press</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.tacz.act.crawl">Crawl</span></td>
+          <td><code>C</code></td>
+          <td><span data-i18n="compat.case.tacz.ch.event">Event</span></td>
+          <td><span data-i18n="compat.case.tacz.mode.presscrawl">Press (Hold with hold-to-crawl)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    <span data-i18n="compat.case.tacz.table.note">Zoom, interact and refit follow the same rule as the event rows: Press or Hold, never Tap / Long Press / Double Tap / Release.</span>
+  </p>
+
+  <div class="callout tip">
+    <p>
+      <span data-i18n="compat.case.tacz.tip">The action's own <b>Important Tip</b> says this. Seeing “TACZ only fires on a keyboard PRESS” in the detail panel means the config is loaded and the rule applies — nothing to reinstall.</span>
+    </p>
+  </div>
+
+  <h2 id="verify"><span data-i18n="compat.case.verify.h2">How to tell it worked</span></h2>
+  <p>
+    <span data-i18n="compat.case.tacz.v1">Set reload to Press and tap the button: the reload animation and sound start. Still silent? Reopen the row and check the Mode cell — a leftover Tap or Double Tap overrides the rest.</span>
+  </p>
+
+  <h2 id="source"><span data-i18n="compat.case.source.h2">Environment &amp; source</span></h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><span data-i18n="compat.case.source.mod">Mod</span></td>
+          <td><span data-i18n="compat.case.tacz.source.mod">TACZ — Timeless &amp; Classics Guns: Zero (1.20.1 Forge community config)</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.source.cf">Control Flex</span></td>
+          <td><span data-i18n="compat.case.tacz.source.cf">Any version with <b>Sync Configs</b>; the config ships through the community source</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="compat.case.source.issue">Source</span></td>
+          <td><a href="https://github.com/ControlFlexMC/control-flex/issues/9" target="_blank" rel="noopener">ControlFlexMC/control-flex#9 ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    <span data-i18n="compat.case.tacz.related">Related: <a href="../../guide/feature/trigger-modes.html">Trigger Modes</a> for every mode and its thresholds, <a href="../../guide/feature/mod-adaptation.html">Mod Adaptation</a> for Sync Configs.</span>
+  </p>
+
+</main>
+</div>
+
+{{FOOTER}}
+
+<script src="{{ROOT}}assets/app.js" defer></script>
+</body>
+</html>
