@@ -116,10 +116,6 @@
         "key": "nav.compat-overview"
       },
       {
-        "href": "mod-compat/cases/index.html",
-        "key": "nav.compat-cases"
-      },
-      {
         "href": "mod-compat/json.html",
         "key": "nav.compat-json"
       },
@@ -151,6 +147,10 @@
       {
         "href": "mod-compat/manual.html",
         "key": "nav.compat-manual"
+      },
+      {
+        "href": "mod-compat/cases/index.html",
+        "key": "nav.compat-cases"
       }
     ]
   },
