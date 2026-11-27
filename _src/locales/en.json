@@ -1763,7 +1763,7 @@
   "compat.cases.nokey.tag.mod": "MiniHUD · Vehicle Upgrade",
   "compat.cases.nokey.tag.kind": "Virtual KBM",
   "compat.cases.more.h2": "Not on the list?",
-  "compat.cases.more.p": "Start from the <a href=\"../index.html\">compatibility overview</a> — most odd mods are solved by one of the five steps there. If the answer is not there either, search <a href=\"https://github.com/ControlFlexMC/control-flex/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>; a report that includes <code>latest.log</code>, the Minecraft version and the mod list is far easier to pin down.",
+  "compat.cases.more.p": "Start from the <a href=\"../index.html\">compatibility overview</a> — most odd mods are solved by one of the five steps there. If the answer is not there either, search <a href=\"https://github.com/ControlFlexMC/control-flex/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>; a report that includes <code>latest.log</code>, the Minecraft version and the mod list makes the problem far easier to pin down.",
   "compat.case.back": "← Compatibility Cases",
   "compat.case.symptom.h2": "What you see",
   "compat.case.cause.h2": "Why it happens",
