@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
-<body>
+<body class="no-sidebar">
 <header class="topbar">
   <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
   <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
@@ -27,106 +27,7 @@
   <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/mod-compat/cases/neoforge-hotbar-crash.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
 </header>
 
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav>
-    <div class="nav-group">
-      <a href="/control-flex/zh/index.html">首页</a>
-      <a href="/control-flex/zh/guide/concepts.html">概念</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">玩家指南</div>
-      <a href="/control-flex/zh/guide/getting-started.html">快速上手</a>
-      <a href="/control-flex/zh/guide/features.html">功能详解</a>
-      <div class="nav-sub">
-        <a href="/control-flex/zh/guide/feature/layers.html">七层按键架构</a>
-        <a href="/control-flex/zh/guide/feature/trigger-modes.html">触发模式</a>
-        <a href="/control-flex/zh/guide/feature/combo-keys.html">组合键</a>
-        <a href="/control-flex/zh/guide/feature/radial-menus.html">径向菜单</a>
-        <a href="/control-flex/zh/guide/feature/analog-movement.html">模拟移动</a>
-        <a href="/control-flex/zh/guide/feature/camera.html">视角控制</a>
-        <a href="/control-flex/zh/guide/feature/cursor.html">光标与界面操作</a>
-        <a href="/control-flex/zh/guide/feature/rumble.html">震动反馈</a>
-        <a href="/control-flex/zh/guide/feature/virtual-kbm.html">虚拟键鼠</a>
-        <a href="/control-flex/zh/guide/feature/splitscreen.html">分屏双人</a>
-        <a href="/control-flex/zh/guide/feature/mod-adaptation.html">模组适配</a>
-        <a href="/control-flex/zh/guide/feature/screen-menu.html">界面菜单</a>
-        <a href="/control-flex/zh/guide/feature/guide-hud.html">游戏内指南</a>
-      </div>
-      <a href="/control-flex/zh/guide/settings.html">设置与键位</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">场景配置</div>
-      <a href="/control-flex/zh/guide/scenario/screen.html">为 Screen 配置按键</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">平台与版本</div>
-      <a href="/control-flex/zh/guide/platforms.html">平台支持</a>
-      <a href="/control-flex/zh/guide/versions.html">MC 版本支持</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">模组兼容</div>
-      <a href="/control-flex/zh/mod-compat/index.html">概览</a>
-      <a href="/control-flex/zh/mod-compat/cases/index.html">兼容案例</a>
-      <a href="/control-flex/zh/mod-compat/json.html">兼容配置 JSON</a>
-      <a href="/control-flex/zh/mod-compat/api/index.html">Control Flex API</a>
-      <div class="nav-sub">
-        <a href="/control-flex/zh/mod-compat/api/integration.html">接入与生命周期</a>
-        <a href="/control-flex/zh/mod-compat/api/interfaces.html">接口速查</a>
-        <a href="/control-flex/zh/mod-compat/api/implementations.html">官方实现</a>
-        <a href="/control-flex/zh/mod-compat/api/ecosystem.html">谁在用 API</a>
-      </div>
-      <a href="/control-flex/zh/mod-compat/manual.html">手动修改配置</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">整合包配置</div>
-      <a href="/control-flex/zh/modpack/index.html">配置与模板</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">问题排查</div>
-      <a href="/control-flex/zh/guide/troubleshooting.html">概览</a>
-      <a href="/control-flex/zh/guide/troubleshooting/library-load.html">库加载失败</a>
-      <a href="/control-flex/zh/guide/troubleshooting/not-detected.html">手柄未被识别</a>
-      <a href="/control-flex/zh/guide/troubleshooting/crash.html">启动崩溃</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">链接</div>
-      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置库 ↗</a>
-      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
-    </div>
-  </nav>
-</aside>
-<script>
-(function () {
-  var s = document.getElementById('sidebar');
-  var KEY = 'cfxSidebarScroll';
-  var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved !== null) {
-    s.scrollTop = +saved || 0;
-  } else {
-    var here = location.pathname.split('/').pop();
-    var links = s.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute('href').split('/').pop() === here) {
-        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
-        break;
-      }
-    }
-  }
-  function save() {
-    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
-  }
-  var t;
-  s.addEventListener('scroll', function () {
-    clearTimeout(t);
-    t = setTimeout(save, 100);
-  }, { passive: true });
-  s.addEventListener('click', function (ev) {
-    if (ev.target.closest('a')) save();
-  });
-})();
-</script>
+<div class="layout no-sidebar">
 
 <main class="content">
 

@@ -406,6 +406,22 @@ html[lang^="zh"] .en-only { display: none; }
   max-width: 900px;
 }
 
+/* Article pages drop the sidebar. A compatibility case is a long illustrated
+   write-up read start to finish, so it gets one centred column instead of a
+   menu the reader has to scan past; the case list stays one click away through
+   the back link at the top. */
+.layout.no-sidebar {
+  display: block;
+  max-width: 1060px;
+  padding: 30px 22px 72px;
+}
+.layout.no-sidebar .content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+/* no drawer to open on phones, so the hamburger would be a dead button */
+body.no-sidebar .nav-toggle { display: none; }
+
 /* ============================================================
    Typography
    ============================================================ */
@@ -906,6 +922,7 @@ a.card:hover {
   .brand-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .layout { padding: 20px 16px 60px; gap: 0; }
+  .layout.no-sidebar { padding: 20px 16px 60px; }
 
   .sidebar {
     position: fixed;

@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
-<body>
+<body class="no-sidebar">
 <header class="topbar">
   <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
   <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
@@ -27,106 +27,7 @@
   <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/mod-compat/cases/tacz-trigger-mode.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
 </header>
 
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav>
-    <div class="nav-group">
-      <a href="/control-flex/zh/index.html">首页</a>
-      <a href="/control-flex/zh/guide/concepts.html">概念</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">玩家指南</div>
-      <a href="/control-flex/zh/guide/getting-started.html">快速上手</a>
-      <a href="/control-flex/zh/guide/features.html">功能详解</a>
-      <div class="nav-sub">
-        <a href="/control-flex/zh/guide/feature/layers.html">七层按键架构</a>
-        <a href="/control-flex/zh/guide/feature/trigger-modes.html">触发模式</a>
-        <a href="/control-flex/zh/guide/feature/combo-keys.html">组合键</a>
-        <a href="/control-flex/zh/guide/feature/radial-menus.html">径向菜单</a>
-        <a href="/control-flex/zh/guide/feature/analog-movement.html">模拟移动</a>
-        <a href="/control-flex/zh/guide/feature/camera.html">视角控制</a>
-        <a href="/control-flex/zh/guide/feature/cursor.html">光标与界面操作</a>
-        <a href="/control-flex/zh/guide/feature/rumble.html">震动反馈</a>
-        <a href="/control-flex/zh/guide/feature/virtual-kbm.html">虚拟键鼠</a>
-        <a href="/control-flex/zh/guide/feature/splitscreen.html">分屏双人</a>
-        <a href="/control-flex/zh/guide/feature/mod-adaptation.html">模组适配</a>
-        <a href="/control-flex/zh/guide/feature/screen-menu.html">界面菜单</a>
-        <a href="/control-flex/zh/guide/feature/guide-hud.html">游戏内指南</a>
-      </div>
-      <a href="/control-flex/zh/guide/settings.html">设置与键位</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">场景配置</div>
-      <a href="/control-flex/zh/guide/scenario/screen.html">为 Screen 配置按键</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">平台与版本</div>
-      <a href="/control-flex/zh/guide/platforms.html">平台支持</a>
-      <a href="/control-flex/zh/guide/versions.html">MC 版本支持</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">模组兼容</div>
-      <a href="/control-flex/zh/mod-compat/index.html">概览</a>
-      <a href="/control-flex/zh/mod-compat/cases/index.html">兼容案例</a>
-      <a href="/control-flex/zh/mod-compat/json.html">兼容配置 JSON</a>
-      <a href="/control-flex/zh/mod-compat/api/index.html">Control Flex API</a>
-      <div class="nav-sub">
-        <a href="/control-flex/zh/mod-compat/api/integration.html">接入与生命周期</a>
-        <a href="/control-flex/zh/mod-compat/api/interfaces.html">接口速查</a>
-        <a href="/control-flex/zh/mod-compat/api/implementations.html">官方实现</a>
-        <a href="/control-flex/zh/mod-compat/api/ecosystem.html">谁在用 API</a>
-      </div>
-      <a href="/control-flex/zh/mod-compat/manual.html">手动修改配置</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">整合包配置</div>
-      <a href="/control-flex/zh/modpack/index.html">配置与模板</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">问题排查</div>
-      <a href="/control-flex/zh/guide/troubleshooting.html">概览</a>
-      <a href="/control-flex/zh/guide/troubleshooting/library-load.html">库加载失败</a>
-      <a href="/control-flex/zh/guide/troubleshooting/not-detected.html">手柄未被识别</a>
-      <a href="/control-flex/zh/guide/troubleshooting/crash.html">启动崩溃</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-label">链接</div>
-      <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置库 ↗</a>
-      <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
-    </div>
-  </nav>
-</aside>
-<script>
-(function () {
-  var s = document.getElementById('sidebar');
-  var KEY = 'cfxSidebarScroll';
-  var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved !== null) {
-    s.scrollTop = +saved || 0;
-  } else {
-    var here = location.pathname.split('/').pop();
-    var links = s.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute('href').split('/').pop() === here) {
-        s.scrollTop = Math.max(0, links[i].offsetTop - s.clientHeight / 2);
-        break;
-      }
-    }
-  }
-  function save() {
-    try { sessionStorage.setItem(KEY, String(s.scrollTop)); } catch (e) {}
-  }
-  var t;
-  s.addEventListener('scroll', function () {
-    clearTimeout(t);
-    t = setTimeout(save, 100);
-  }, { passive: true });
-  s.addEventListener('click', function (ev) {
-    if (ev.target.closest('a')) save();
-  });
-})();
-</script>
+<div class="layout no-sidebar">
 
 <main class="content">
 
@@ -157,12 +58,37 @@
   </p>
 
   <h2 id="fix"><span>怎么解决</span></h2>
-  <ol>
-    <li><span>先确认 TACZ 的配置已经加载：<b>模组适配</b> → 选中 TACZ → 右上角 <b>⋮</b> → <b>Sync Configs</b>。加载后，TACZ 的键才会出现在按键映射里。</span></li>
-    <li><span>打开对应动作，把<b>模式</b>改成 <b>Press</b> 或 <b>Hold</b>。Press 在按下瞬间触发一次；Hold 让键保持按下，TACZ 同样认。</span></li>
-    <li><span>别把 Minecraft 键位清空。检视默认是 <span class="kbd">H</span>、换弹是 <span class="kbd">R</span> —— 清成「未绑定」，Control Flex 就没有键可发了。</span></li>
-    <li><span>保存后进游戏试。刚同步过配置的话，重进一次世界最稳妥。</span></li>
-  </ol>
+  <p>
+    <span>只需要在模组适配界面改两处，然后进游戏试一次。下面的截图按这个顺序走。</span>
+  </p>
+
+  <h3 id="fix-load"><span>1. 先让 TACZ 的配置加载进来</span></h3>
+  <p>
+    <span>先确认 TACZ 的配置已经加载：<b>模组适配</b> → 选中 TACZ → 右上角 <b>⋮</b> → <b>Sync Configs</b>。加载后，TACZ 的键才会出现在按键映射里。</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/tacz-config-1.png" alt="Mod Adaptation list with the overflow menu open and Sync Configs highlighted" loading="lazy" width="2316" height="798">
+    <figcaption>
+      <span>右上角 <b>⋮</b> 里的 <b>Sync Configs</b> 会直接从社区源拉取配置。TACZ 这一行右侧的数字，是这份配置已经覆盖的条目数。</span>
+    </figcaption>
+  </figure>
+
+  <h3 id="fix-mode"><span>2. 把动作改成按下或按住</span></h3>
+  <p>
+    <span>打开对应动作，把<b>模式</b>改成 <b>Press</b> 或 <b>Hold</b>。Press 在按下瞬间触发一次；Hold 让键保持按下，TACZ 同样认。</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/tacz-config-2.png" alt="Action Details for Inspect, with Event Bus enabled and the Important Tip highlighted" loading="lazy" width="2426" height="1544">
+    <figcaption>
+      <span><b>检视</b>的动作详情。橙色框里的<b>重要提示</b>由配置自己给出，写的就是这条规则：只有按下或按住才会送出 TACZ 认的键盘 PRESS，并且 Minecraft 键位不能清空。</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    <span>各个动作用哪种模式：</span>
+  </p>
 
   <div class="table-wrap">
     <table>
@@ -220,15 +146,20 @@
       </tbody>
     </table>
   </div>
+
   <p class="small muted">
     <span>缩放、交互、配装和上面的事件行规则一致：只用手柄的按下 / 按住，不要用轻点 / 长按 / 双击 / 松开。</span>
   </p>
 
-  <div class="callout tip">
-    <p>
-      <span>动作详情里的<b>重要提示</b>写的就是这条。只要看到「TACZ 只在键盘按下瞬间（PRESS）触发」，说明配置已经生效、规则适用 —— 不需要重装任何东西。</span>
-    </p>
-  </div>
+  <h3 id="fix-key"><span>3. 保留 Minecraft 键位</span></h3>
+  <p>
+    <span>别把 Minecraft 键位清空。检视默认是 <span class="kbd">H</span>、换弹是 <span class="kbd">R</span> —— 清成「未绑定」，Control Flex 就没有键可发了。</span>
+  </p>
+
+  <h3 id="fix-test"><span>4. 保存后进游戏测试</span></h3>
+  <p>
+    <span>保存后进游戏试。刚同步过配置的话，重进一次世界最稳妥。</span>
+  </p>
 
   <h2 id="verify"><span>怎么确认好了</span></h2>
   <p>
