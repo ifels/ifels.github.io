@@ -53,6 +53,50 @@
     } catch (e) { /* ignore */ }
   });
 
+  /* ---------- keep the URL on the section being read ----------
+     Reference pages are shared section by section, so the hash follows the
+     heading currently at the top of the viewport. replaceState is used on
+     purpose: assigning location.hash would scroll the page and would add one
+     history entry per heading, so the back button would stop working.
+     Sites with no h2/h3 ids (or no headings) are left untouched. */
+  var headings = document.querySelectorAll('.content h2[id], .content h3[id]');
+  if (headings.length) {
+    /* sticky topbar is 58px; a little air below it reads better */
+    var SECTION_OFFSET = 88;
+    var sectionTimer = null;
+
+    var syncSection = function () {
+      sectionTimer = null;
+      var active = null;
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top > SECTION_OFFSET) break;
+        active = headings[i];
+      }
+      /* the last heading may never reach the offset line on a short page, but
+         only when there is something to scroll in the first place */
+      var doc = document.documentElement;
+      if (doc.scrollHeight > window.innerHeight + 4 &&
+          window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        active = headings[headings.length - 1];
+      }
+      var here = location.pathname + location.search;
+      var next = active ? here + '#' + active.id : here;
+      if (next !== here + location.hash) {
+        history.replaceState(null, '', next);
+      }
+    };
+
+    /* A short timer rather than requestAnimationFrame: the hash only has to
+       keep up with the eye, and a timer still runs in a background tab where
+       rAF is paused. */
+    window.addEventListener('scroll', function () {
+      if (sectionTimer) return;
+      sectionTimer = setTimeout(syncSection, 80);
+    }, { passive: true });
+    window.addEventListener('resize', syncSection);
+    syncSection();
+  }
+
   /* ---------- copy buttons on code blocks ---------- */
   function fallbackCopy(text, done) {
     var ta = document.createElement('textarea');
