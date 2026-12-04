@@ -606,6 +606,12 @@ td:first-child { font-weight: 560; }
 .tbl-names td:first-child code,
 .tbl-names th:first-child code { white-space: nowrap; }
 
+/* Field → meaning tables: the left column holds camelCase keys such as
+   anchorRow, which must not break mid-token. Give it a fixed, roomy width
+   so the description column gets a predictable share. */
+.tbl-field th:first-child,
+.tbl-field td:first-child { width: 170px; white-space: nowrap; }
+
 /* Triage table: the symptom column needs enough room for long tokens such as
    UnsatisfiedLinkError, and the action column must stay on one line. */
 .tbl-issues th:first-child,
