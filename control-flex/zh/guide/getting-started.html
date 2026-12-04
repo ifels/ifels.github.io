@@ -208,6 +208,44 @@
     <span>默认按键：键盘 <span class="kbd">F9</span>，手柄 <span class="kbd">Back</span> + <span class="kbd">Start</span>。这个按键本身也是一个可改绑的动作，位置在按键映射的 Control Flex 分类里。</span>
   </p>
 
+  <h3 id="controls-icon"><span>按钮被盖住时</span></h3>
+  <p>
+    <span>有些模组会在原版<b>控制</b>界面的同一行加自己的按钮。两个按钮都是 20×20，位置重叠，另一个模组的按钮压在上面 —— 点击永远到不了我们这边。不用删任何东西，把它挪开就行：</span>
+  </p>
+  <p><code>config/controlflex/cfx-client.json</code></p>
+  <pre><code>"controlsScreenIcon": {
+  "anchorRow": 1,
+  "side": "right"
+}</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>字段</span></th>
+          <th><span>作用</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>anchorRow</code></td>
+          <td><span>原版按钮的行号，从 1 起算。<code>1</code> 是顶部那一对（鼠标设置 / 按键绑定），<code>2</code> 是下面一行。超过该列按钮数量时，会落在该列最后一个按钮上。</span></td>
+        </tr>
+        <tr>
+          <td><code>side</code></td>
+          <td><span><code>"right"</code>（默认）放在该行右列按钮的右边；<code>"left"</code> 放在左列按钮的左边。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">
+    <p>
+      <span>这个文件在首次启动时就会生成 —— 只需要改这一段，其他内容别动。改完不用重启：每次打开「控制」界面都会重新读一次位置，关掉再打开就能看到效果。</span>
+    </p>
+  </div>
+  <p class="small muted">
+    <span>不管改不改，上面的快捷键始终可用：<span class="kbd">F9</span>；手柄上是 <span class="kbd">Back</span> + <span class="kbd">Start</span>。</span>
+  </p>
+
   <h2 id="pick-a-template"><span>选择模板</span></h2>
   <p>
     <span>首次启动会内置三个模板，可在设置中随时切换：</span>

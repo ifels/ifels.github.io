@@ -208,6 +208,44 @@
     <span>Defaults: <span class="kbd">F9</span> on keyboard, <span class="kbd">Back</span> + <span class="kbd">Start</span> on a controller. The open-settings action is itself rebindable and lives in the Control Flex category of Key Mapping.</span>
   </p>
 
+  <h3 id="controls-icon"><span>When the button is covered</span></h3>
+  <p>
+    <span>Some mods add a button of their own to the same row of the vanilla <b>Controls</b> screen. Both are 20×20, they land on top of each other, and the other mod's button wins every click. You do not have to remove anything — move ours instead:</span>
+  </p>
+  <p><code>config/controlflex/cfx-client.json</code></p>
+  <pre><code>"controlsScreenIcon": {
+  "anchorRow": 1,
+  "side": "right"
+}</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>Field</span></th>
+          <th><span>What it does</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>anchorRow</code></td>
+          <td><span>1-based row of vanilla buttons. <code>1</code> is the top pair (Mouse Settings / Key Binds), <code>2</code> the next row down. Past the end of that column it falls back to the last button in it.</span></td>
+        </tr>
+        <tr>
+          <td><code>side</code></td>
+          <td><span><code>"right"</code> (the default) places the icon after that row's right-column button; <code>"left"</code> places it before the left-column button.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">
+    <p>
+      <span>The file is created on first launch — only this section needs editing, leave the rest alone. No restart needed: the position is read again every time the Controls screen opens, so close and reopen it to check.</span>
+    </p>
+  </div>
+  <p class="small muted">
+    <span>Either way, the shortcuts above always work: <span class="kbd">F9</span>, or <span class="kbd">Back</span> + <span class="kbd">Start</span> on a controller.</span>
+  </p>
+
   <h2 id="pick-a-template"><span>Pick a Template</span></h2>
   <p>
     <span>Three templates ship with the mod; switch between them in the settings screen at any time:</span>
