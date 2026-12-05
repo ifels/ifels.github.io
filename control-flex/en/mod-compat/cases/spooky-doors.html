@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opening Spooky Doors with a Controller · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/spooky-doors.html", "zh": "/control-flex/zh/mod-compat/cases/spooky-doors.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="en")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/en/mod-compat/cases/spooky-doors.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/spooky-doors.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/spooky-doors.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/spooky-doors.html">
+<meta property="og:title" content="Opening Spooky Doors with a Controller · Control Flex Wiki">
+<meta property="og:locale" content="en">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="no-sidebar">
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">English</span><a href="/control-flex/zh/mod-compat/cases/spooky-doors.html" hreflang="zh" lang="zh" data-set-lang="zh">中文</a></div>
+</header>
+
+<div class="layout no-sidebar">
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← Compatibility Cases</span></a></p>
+
+  <h1><span>Opening Spooky Doors with a Controller</span></h1>
+  <p class="lead">
+    <span>Spooky Doors has no key of its own — it watches the mouse, so a controller has nothing to press. The bridge turns that gesture into three ordinary actions you can bind. This page is the setup that works: the three actions on a shift layer, all held, with that layer's stick handed over to them.</span>
+  </p>
+
+  <h2 id="install"><span>What You Need</span></h2>
+  <p>
+    <span>Two jars plus the door mod. All client-side — drop them in <code>mods/</code> and start the game.</span>
+  </p>
+  <div class="table-wrap">
+    <table class="tbl-names">
+      <thead>
+        <tr>
+          <th><span>Component</span></th>
+          <th><span>Version and what it does</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span><b>0.9.1</b> or newer — from <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex × Spooky Doors</span></td>
+          <td><span><b>0.9.1</b> or newer — a lightweight bridge mod, from <a href="https://www.curseforge.com/minecraft/mc-mods/cfx-x-spookydoors" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
+        </tr>
+        <tr>
+          <td><span>Spooky Doors</span></td>
+          <td><span>Take the latest build from <a href="https://www.curseforge.com/minecraft/mc-mods/spooky-doors" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-1.png" alt="Mod Adaptation list with Spooky Doors showing a one-page badge" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>Installed, Spooky Doors shows up in <b>Mod Adaptation</b> with a <b>1</b> badge — the config page the bridge brings.</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="actions"><span>Three Actions, All Held</span></h2>
+  <p>
+    <span>The bridge registers three plain in-game actions: <b>Grab</b> holds the door, <b>Push</b> swings it away from you, <b>Pull</b> brings it back.</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-2.png" alt="Spooky Doors card with three unbound actions across every layer" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>The <b>Key Bindings</b> tab on the Spooky Doors card: three actions, every layer empty. This is where you start.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    <span>Set all three to <b>HOLD</b> — that is not optional: push and pull are continuous. The door follows the stick while you hold the direction and stops where you let go. A one-shot binding only nudges it once.</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-3.png" alt="Action Details for Grab Door with Shift 2 set to LT and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Grab Door</b> on Shift 2, <span class="kbd">LT</span>, mode <b>Hold</b>. The other layers stay empty on purpose.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-4.png" alt="Action Details for Push Door with Shift 2 set to stick up and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Push Door</b> on Shift 2, stick up, <b>Hold</b> — the further you push, the wider it opens.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-5.png" alt="Action Details for Pull Door with Shift 2 set to stick down and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Pull Door</b> on Shift 2, stick down, <b>Hold</b>.</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="layer"><span>Why a Shift Layer</span></h2>
+  <p>
+    <span>The door actions sit on Shift 2 so that Main's stick keeps walking. Bound this way, though, Shift 2 reports a key conflict: the stick's up and down are claimed by both movement and door. The next section clears it.</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-6.png" alt="Spooky Doors card with Push and Pull outlined in red in the SHIFT 2 column, tooltip naming Backward as the other owner" loading="lazy" width="2880" height="1140">
+    <figcaption>
+      <span>The card shows it: in the <b>SHIFT 2</b> column the stick's up and down are outlined in red, and the tooltip names the other owner — <b>Backward</b>.</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="conflict"><span>Clear the Stick Inside That Layer</span></h2>
+  <p>
+    <span>Clear the two movement bindings that share the stick.</span>
+  </p>
+  <ol>
+    <li>
+      <p>
+        <span>Open <b>Controller Settings → Key Mapping → Shift 2 Layer Mapping</b>.</span>
+      </p>
+      <figure class="shot">
+        <img class="en-only" src="../../../assets/img/en/spookydoors-config-8.png" alt="Shift 2 layer mapping with Forward and Backward flagged red on the left stick" loading="lazy" width="2880" height="1800">
+        <img class="zh-only" src="../../../assets/img/zh/spookydoors-config-7.png" alt="Shift 2 层映射中前进和后退被标红" loading="lazy" width="2880" height="1800">
+        <figcaption>
+          <span>Under <b>Movement</b>, <b>Forward</b> and <b>Backward</b> still hold the stick's up and down — that is what the red means.</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <p>
+        <span>Press <b>Clear</b> on both rows. Their stick icons go, and the red disappears with them.</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>Go back to <b>Mod Adaptation → Spooky Doors</b> and check the card.</span>
+      </p>
+    </li>
+  </ol>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/spookydoors-config-9.png" alt="Spooky Doors card with Grab on LT, Push on stick up and Pull on stick down in Shift 2, no red" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>Done: <b>Grab</b> on <span class="kbd">LT</span>, <b>Push</b> and <b>Pull</b> on the stick, all in SHIFT 2, no red left.</span>
+    </figcaption>
+  </figure>
+
+  <div class="callout tip">
+    <p>
+      <span><b>Fix conflicts inside the same layer.</b> Clearing Forward here leaves Main's walking and every other layer alone. Moving the door actions to Main instead would trade one problem for a worse one.</span>
+    </p>
+  </div>
+
+  <h2 id="usage"><span>How to Use It</span></h2>
+  <p>
+    <span>Every door is the same three presses, and all three are held — let go of any one of them and the door is released where it stands.</span>
+  </p>
+  <ol>
+    <li>
+      <p>
+        <span>Hold <span class="kbd">RB</span> to switch to <b>SHIFT 2</b>, and keep holding. The layer lasts only while the button is down.</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>Still holding <span class="kbd">RB</span>, hold <span class="kbd">LT</span> to grab the door, and keep holding. Release <span class="kbd">LT</span> and the door is let go.</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>With both still down, ease the left stick forward to push the door open or back to pull it shut. The further you push the wider it opens, so small movements are how you open it just a crack.</span>
+      </p>
+    </li>
+  </ol>
+
+  <p class="small muted">
+    <span>Two things the bridge will not do: grab while a screen is open, and grab a door Spooky Doors itself would refuse. If nothing happens, first check the crosshair is on a door, <span class="kbd">RB</span> is held and <b>Grab</b> is held.</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">Report issues ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community configs ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>
