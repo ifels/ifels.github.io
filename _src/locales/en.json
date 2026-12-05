@@ -1897,8 +1897,6 @@
   "compat.case.iv.51": "Trigger Mode",
   "compat.case.iv.52": "Forward / Throttle",
   "compat.case.iv.53": "Brake / Reverse",
-  "compat.case.iv.54": "Steer Left / Right",
-  "compat.case.iv.55": "Left stick ← →",
   "compat.case.iv.56": "Use / Place",
   "compat.case.iv.57": "Attack",
   "compat.case.iv.60": "The finished page: throttle on <span class=\"kbd\">LT</span>, brake on <span class=\"kbd\">RT</span>, steering on the stick, <b>Use / Place</b> and <b>Attack</b> on <span class=\"kbd\">X</span> / <span class=\"kbd\">Y</span>.",

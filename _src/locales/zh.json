@@ -1896,8 +1896,6 @@
   "compat.case.iv.51": "触发模式",
   "compat.case.iv.52": "前进 / 油门",
   "compat.case.iv.53": "刹车 / 倒车",
-  "compat.case.iv.54": "左转 / 右转",
-  "compat.case.iv.55": "左摇杆 ← →",
   "compat.case.iv.56": "使用 / 放置",
   "compat.case.iv.57": "攻击",
   "compat.case.iv.60": "填完的样子：油门在 <span class=\"kbd\">LT</span>，刹车在 <span class=\"kbd\">RT</span>，转向在摇杆上，<b>使用 / 放置</b>和<b>攻击</b>在 <span class=\"kbd\">X</span> / <span class=\"kbd\">Y</span>。",
