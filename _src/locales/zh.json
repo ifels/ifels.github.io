@@ -1900,8 +1900,6 @@
   "compat.case.iv.55": "左摇杆 ← →",
   "compat.case.iv.56": "使用 / 放置",
   "compat.case.iv.57": "攻击",
-  "compat.case.iv.58": "<b>SCREEN</b> 列是为最后两行准备的：GUI 层只在界面打开时存在，所以 <span class=\"kbd\">LT</span> / <span class=\"kbd\">RT</span> 在背包里照样点击、照样挥动，不会和油门刹车抢。",
-  "compat.case.iv.59": "<b>保存</b>。改动写进 <code>config/controlflex/compat/user/mts.json</code>；随包的 <code>compat/mods/mts.json</code> 原样不动，删掉这张卡片就回到默认。",
   "compat.case.iv.60": "填完的样子：油门在 <span class=\"kbd\">LT</span>，刹车在 <span class=\"kbd\">RT</span>，转向还在摇杆上，<b>使用 / 放置</b>和<b>攻击</b>在 Main 层挪到 <span class=\"kbd\">X</span> / <span class=\"kbd\">Y</span>，在界面里仍保留 <span class=\"kbd\">LT</span> / <span class=\"kbd\">RT</span>。",
   "mod-compat.cases.immersive-vehicles-driving.__title": "Immersive Vehicles (MTS)：用手柄开车",
   "compat.moved": "这一页已经拆成一组页面，正在跳转…",

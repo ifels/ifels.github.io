@@ -1901,8 +1901,6 @@
   "compat.case.iv.55": "Left stick ← →",
   "compat.case.iv.56": "Use / Place",
   "compat.case.iv.57": "Attack",
-  "compat.case.iv.58": "The <b>Screen</b> column matters for the last two rows: the GUI layer only exists while a screen is open, so <span class=\"kbd\">LT</span> / <span class=\"kbd\">RT</span> still click and swing inside an inventory without competing with throttle and brake.",
-  "compat.case.iv.59": "<b>Save</b>. Your changes go to <code>config/controlflex/compat/user/mts.json</code>; the shipped <code>compat/mods/mts.json</code> stays untouched, so deleting the card restores the defaults.",
   "compat.case.iv.60": "The finished page: throttle on <span class=\"kbd\">LT</span>, brake on <span class=\"kbd\">RT</span>, steering still on the stick, <b>Use / Place</b> and <b>Attack</b> moved to <span class=\"kbd\">X</span> / <span class=\"kbd\">Y</span> on Main and kept on <span class=\"kbd\">LT</span> / <span class=\"kbd\">RT</span> for screens.",
   "mod-compat.cases.immersive-vehicles-driving.__title": "Immersive Vehicles (MTS): driving with a controller",
   "compat.moved": "This page has been split into a set of pages — redirecting…",
