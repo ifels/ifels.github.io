@@ -627,6 +627,15 @@ td:first-child { font-weight: 560; }
   .tbl-keys td:not(:first-child) { width: 1%; white-space: nowrap; }
 }
 
+/* Version matrix: the first two columns are one short token each, while the
+   two jar names must not break mid-token — the wrap scrolls instead. */
+.tbl-versions th:first-child,
+.tbl-versions td:first-child,
+.tbl-versions th:nth-child(2),
+.tbl-versions td:nth-child(2) { width: 1%; white-space: nowrap; }
+.tbl-versions th code,
+.tbl-versions td code { white-space: nowrap; }
+
 /* Triage table: the symptom column needs enough room for long tokens such as
    UnsatisfiedLinkError, and the action column must stay on one line. */
 .tbl-issues th:first-child,

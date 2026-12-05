@@ -29,12 +29,12 @@
 
   <h1><span data-i18n="compat.case.iv.1">Driving in Immersive Vehicles</span></h1>
   <p class="lead">
-    <span data-i18n="compat.case.iv.2">Immersive Vehicles (MTS) does not ask Minecraft which keys are pressed — it asks the operating system. That is why it needs a small bridge mod before a controller can drive anything. With the bridge installed the left stick works out of the box; this page covers that default, and the extra step for putting throttle and brake on the triggers.</span>
+    <span data-i18n="compat.case.iv.2">Immersive Vehicles (MTS) reads the keyboard through the operating system instead of through Minecraft, so it needs one extra mod before a controller can drive anything. With that mod installed the left stick works right away. This page covers three things: the default bindings, putting throttle and brake on the triggers, and which versions go together.</span>
   </p>
 
-  <h2 id="install"><span data-i18n="compat.case.iv.3">Before You Start</span></h2>
+  <h2 id="install"><span data-i18n="compat.case.iv.3">What You Need</span></h2>
   <p>
-    <span data-i18n="compat.case.iv.4">Two jars, both client-side. Drop them in <code>mods/</code> and start the game — there is no file to edit by hand.</span>
+    <span data-i18n="compat.case.iv.4">Two jars, plus IV itself. All client-side — drop them in <code>mods/</code> and start the game; there is no file to edit by hand.</span>
   </p>
   <div class="table-wrap">
     <table class="tbl-names">
@@ -47,37 +47,30 @@
       <tbody>
         <tr>
           <td><span data-i18n="compat.case.iv.7">Control Flex</span></td>
-          <td><span data-i18n="compat.case.iv.8"><b>0.9.1</b> or newer. Older builds register no vehicle actions, so none of this page applies.</span></td>
+          <td><span data-i18n="compat.case.iv.8"><b>0.9.1</b> or newer — older builds register no vehicle actions.</span></td>
         </tr>
         <tr>
           <td><span data-i18n="compat.case.iv.9">Control Flex × Vehicles</span></td>
-          <td><span data-i18n="compat.case.iv.10"><b>0.9.1</b> or newer — the bridge itself. It also ships the <code>driving</code> page used below.</span></td>
+          <td><span data-i18n="compat.case.iv.10"><b>0.9.1</b> or newer — the bridge itself, from <a href="https://www.curseforge.com/minecraft/mc-mods/cfx-x-vehicles" target="_blank" rel="noopener">CurseForge ↗</a>. It also ships the <code>driving</code> page used below.</span></td>
         </tr>
         <tr>
           <td><span data-i18n="compat.case.iv.11">Immersive Vehicles</span></td>
-          <td><span data-i18n="compat.case.iv.12"><b>24.x</b>. Optional: without it the bridge loads and does nothing.</span></td>
-        </tr>
-        <tr>
-          <td><span data-i18n="compat.case.iv.13">Minecraft</span></td>
-          <td><span data-i18n="compat.case.iv.14"><b>1.20.1</b>, Forge 47+. The bridge hooks a version-stamped IV package, so another Minecraft version needs its own build.</span></td>
+          <td><span data-i18n="compat.case.iv.12"><b>Required.</b> The version has to match your Minecraft — see <a href="#versions">Versions</a> below. From <a href="https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p>
-    <span data-i18n="compat.case.iv.15">Why the extra mod exists: IV reads its controls through <code>GLFW.glfwGetKey</code>, never through <code>KeyMapping</code> or <code>InputConstants</code>, so Control Flex's three dispatch channels cannot reach it. The GLFW layer itself cannot be hooked on Forge, so the bridge answers IV's question from inside IV's own key read path — and only for the four movement keys.</span>
-  </p>
 
   <figure class="shot">
     <img src="{{ROOT}}assets/img/{{LANG}}/mts-config-1.png" alt="Mod Adaptation list showing Control Flex × Vehicles 0.9.1 and Immersive Vehicles with a one-page badge" loading="lazy" width="2880" height="1800">
     <figcaption>
-      <span data-i18n="compat.case.iv.16">Both halves appear in <b>Mod Adaptation</b>. The badge counts pages a mod already carries — IV shows <b>1</b>, the <code>driving</code> page this bridge installs.</span>
+      <span data-i18n="compat.case.iv.16">Once installed, both halves appear in <b>Mod Adaptation</b>. IV shows a <b>1</b> badge — the <code>driving</code> page the bridge brings.</span>
     </figcaption>
   </figure>
 
   <h2 id="default"><span data-i18n="compat.case.iv.17">Default: the Left Stick</span></h2>
   <p>
-    <span data-i18n="compat.case.iv.18">The bridge registers four actions under IV's own group and gives them Main-layer stick defaults. Nothing to configure — sit down and drive.</span>
+    <span data-i18n="compat.case.iv.18">Four vehicle actions, on <b>Main</b>, bound to the left stick. Nothing to set up — sit down and drive.</span>
   </p>
   <div class="table-wrap">
     <table class="tbl-keys">
@@ -113,35 +106,30 @@
     </table>
   </div>
   <p>
-    <span data-i18n="compat.case.iv.34">They live on <b>Main</b>, which means walking is untouched: the same stick still moves the player on foot, because on foot those four actions are simply inactive.</span>
+    <span data-i18n="compat.case.iv.34">Being on <b>Main</b> keeps walking untouched: the same stick still moves you on foot, where these four actions are inactive.</span>
   </p>
 
   <figure class="shot">
     <img src="{{ROOT}}assets/img/{{LANG}}/mts-config-2.png" alt="Immersive Vehicles Key Bindings tab with the four vehicle actions on the left stick" loading="lazy" width="2880" height="1800">
     <figcaption>
-      <span data-i18n="compat.case.iv.35">IV's <b>Key Bindings</b> tab once the bridge is installed. The four vehicle rows at the bottom are the bridge's own actions, Main layer, stick, <b>Hold</b>; everything above them comes from IV.</span>
+      <span data-i18n="compat.case.iv.35">IV's <b>Key Bindings</b> tab after installing the bridge. The four rows at the bottom are the bridge's actions — Main layer, stick, <b>Hold</b>.</span>
     </figcaption>
   </figure>
   <p class="small muted">
-    <span data-i18n="compat.case.iv.36">Boats, horses and other vanilla mounts do not go through the bridge — they use Control Flex's built-in vehicle and mount policies, described in <a href="../../guide/feature/analog-movement.html">Analog Movement</a>.</span>
+    <span data-i18n="compat.case.iv.n1">Two things must stay exactly as IV ships them: its keyboard controls on <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span>, and its own joystick binding empty. Change either one and IV stops reading the keyboard — the bridge goes with it.</span>
   </p>
 
-  <h2 id="conflict"><span data-i18n="compat.case.iv.37">Why the Triggers Need a State</span></h2>
+  <h2 id="triggers"><span data-i18n="compat.case.iv.41">Throttle and Brake on the Triggers</span></h2>
   <p>
-    <span data-i18n="compat.case.iv.38">Sooner or later you want the racing layout: <span class="kbd">LT</span> throttle, <span class="kbd">RT</span> brake. Rebinding the two actions in Key Mapping does not work, because on Main the triggers already have jobs — <span class="kbd">LT</span> is <b>Use / Place</b>, <span class="kbd">RT</span> is <b>Attack</b>.</span>
-  </p>
-  <p>
-    <span data-i18n="compat.case.iv.39">Move Forward / Throttle onto <span class="kbd">LT</span> on Main and the change follows you out of the car: on foot <span class="kbd">LT</span> now pulls a throttle that does nothing and stops placing blocks. Move <b>Use / Place</b> out of the way instead and you have rewritten a core binding for the whole game to fix one vehicle.</span>
+    <span data-i18n="compat.case.iv.42">The racing layout — <span class="kbd">LT</span> throttle, <span class="kbd">RT</span> brake — does not work through Key Mapping: on Main those two triggers are already <b>Use / Place</b> and <b>Attack</b>, and a change made there follows you out of the car. It belongs in the driving state instead.</span>
   </p>
   <div class="callout tip">
     <p>
-      <span data-i18n="compat.case.iv.40"><b>Rule of thumb:</b> anything you change <i>because of a vehicle</i> belongs in the driving state, not in Key Mapping. The state applies only while you are seated on a target the config names; on foot the base mapping returns by itself.</span>
+      <span data-i18n="compat.case.iv.40"><b>Rule of thumb:</b> anything you change <i>because of a vehicle</i> goes in the driving state, not in Key Mapping. The state applies only while you sit on the target the config names; on foot the base mapping returns by itself.</span>
     </p>
   </div>
-
-  <h2 id="override"><span data-i18n="compat.case.iv.41">Move Throttle and Brake to the Triggers</span></h2>
   <p>
-    <span data-i18n="compat.case.iv.42">The bridge's compat file already declares that state, so the page exists — it just needs your bindings.</span>
+    <span data-i18n="compat.case.iv.42b">The bridge already ships that driving state, so the page exists — it just needs your bindings.</span>
   </p>
 
   <ol>
@@ -152,7 +140,7 @@
       <figure class="shot">
         <img src="{{ROOT}}assets/img/{{LANG}}/mts-config-3.png" alt="State Adaptation tab with a Driving card for entity mts builder_seat and three add buttons at the bottom" loading="lazy" width="2880" height="1800">
         <figcaption>
-          <span data-i18n="compat.case.iv.44">One card: state type <b>Driving</b>, target <code>entity:mts:builder_seat</code>, four overrides. The <b>User</b> tag on the right appears once your edits differ from the shipped file; the bottom bar is where a missing state gets added.</span>
+          <span data-i18n="compat.case.iv.44">One card: state type <b>Driving</b>, target <code>entity:mts:builder_seat</code>, four overrides.</span>
         </figcaption>
       </figure>
       <p class="small muted">
@@ -161,12 +149,12 @@
     </li>
     <li>
       <p>
-        <span data-i18n="compat.case.iv.46">Open the card. <b>Applies To</b> is the target; leave <b>Move Mode</b> on <b>Keyboard-like 8-way</b> for now — IV reads key state, and 8-way is the shape its keyboard path expects.</span>
+        <span data-i18n="compat.case.iv.46">Open the card. Leave <b>Move Mode</b> on <b>Keyboard-like 8-way</b> — IV reads key state, and 8-way is the shape its keyboard path expects.</span>
       </p>
     </li>
     <li>
       <p>
-        <span data-i18n="compat.case.iv.47">Press <b>+ Add override mappings</b> at the bottom and tick <b>Forward / Throttle</b>, <b>Brake / Reverse</b>, <b>Steer Left</b>, <b>Steer Right</b>, plus <b>Use / Place</b> and <b>Attack</b>. The last two are the ones that have to leave <span class="kbd">LT</span> / <span class="kbd">RT</span>.</span>
+        <span data-i18n="compat.case.iv.47">Press <b>+ Add override mappings</b> and tick <b>Forward / Throttle</b>, <b>Brake / Reverse</b>, <b>Steer Left</b>, <b>Steer Right</b>, plus <b>Use / Place</b> and <b>Attack</b>. The last two are the ones that have to leave <span class="kbd">LT</span> / <span class="kbd">RT</span>.</span>
       </p>
     </li>
     <li>
@@ -212,12 +200,12 @@
         </table>
       </div>
       <p>
-        <span data-i18n="compat.case.iv.58">The <b>Screen</b> column is the point of the last two rows: the GUI layer only exists while a screen is open, so <span class="kbd">LT</span> / <span class="kbd">RT</span> keep clicking and swinging in an inventory without ever competing with throttle and brake.</span>
+        <span data-i18n="compat.case.iv.58">The <b>Screen</b> column matters for the last two rows: the GUI layer only exists while a screen is open, so <span class="kbd">LT</span> / <span class="kbd">RT</span> still click and swing inside an inventory without competing with throttle and brake.</span>
       </p>
     </li>
     <li>
       <p>
-        <span data-i18n="compat.case.iv.59"><b>Save</b>. The result is written to <code>config/controlflex/compat/user/mts.json</code>; the shipped <code>compat/mods/mts.json</code> stays untouched, so deleting the card restores the defaults.</span>
+        <span data-i18n="compat.case.iv.59"><b>Save</b>. Your changes go to <code>config/controlflex/compat/user/mts.json</code>; the shipped <code>compat/mods/mts.json</code> stays untouched, so deleting the card restores the defaults.</span>
       </p>
     </li>
   </ol>
@@ -225,98 +213,72 @@
   <figure class="shot">
     <img src="{{ROOT}}assets/img/{{LANG}}/mts-config-4.png" alt="Driving Override Mappings page with throttle on LT, brake on RT and Use and Attack moved to X and Y" loading="lazy" width="2880" height="1800">
     <figcaption>
-      <span data-i18n="compat.case.iv.60">The finished page: <b>Forward / Throttle</b> on <span class="kbd">LT</span>, <b>Brake / Reverse</b> on <span class="kbd">RT</span>, steering still on the stick, and <b>Use / Place</b> / <b>Attack</b> pushed to <span class="kbd">X</span> / <span class="kbd">Y</span> on Main while keeping <span class="kbd">LT</span> / <span class="kbd">RT</span> on the Screen layer. Six overrides, one target.</span>
+      <span data-i18n="compat.case.iv.60">The finished page: throttle on <span class="kbd">LT</span>, brake on <span class="kbd">RT</span>, steering still on the stick, <b>Use / Place</b> and <b>Attack</b> moved to <span class="kbd">X</span> / <span class="kbd">Y</span> on Main and kept on <span class="kbd">LT</span> / <span class="kbd">RT</span> for screens.</span>
     </figcaption>
   </figure>
 
-  <h2 id="analog"><span data-i18n="compat.case.iv.61">How Analog It Actually Is</span></h2>
+  <h2 id="versions"><span data-i18n="compat.case.iv.v.h">Versions</span></h2>
   <p>
-    <span data-i18n="compat.case.iv.62">Triggers and sticks do not take the same route, and that difference explains most "my throttle is either 0 or 100" reports.</span>
+    <span data-i18n="compat.case.iv.v.p">One jar per Minecraft version on each side, and the two halves have to come from the same row.</span>
   </p>
   <div class="table-wrap">
-    <table>
+    <table class="tbl-versions">
       <thead>
         <tr>
-          <th><span data-i18n="compat.case.iv.63">Bound to</span></th>
-          <th><span data-i18n="compat.case.iv.64">Route</span></th>
-          <th><span data-i18n="compat.case.iv.65">What you get</span></th>
+          <th><span data-i18n="compat.case.iv.v.mc">Minecraft</span></th>
+          <th><span data-i18n="compat.case.iv.v.loader">Loader</span></th>
+          <th><span data-i18n="compat.case.iv.v.bridge">Control Flex × Vehicles</span></th>
+          <th><span data-i18n="compat.case.iv.v.iv">Immersive Vehicles</span></th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><span class="kbd">LT</span> / <span class="kbd">RT</span></td>
-          <td><span data-i18n="compat.case.iv.66">IV's joystick axis</span></td>
-          <td><span data-i18n="compat.case.iv.67">Continuous 0–1 with no setup. It ignores Move Mode and the global analog-movement switch entirely.</span></td>
+          <td><b>1.12.2</b></td>
+          <td>Forge</td>
+          <td><code>0.9.1-mc1.12.2-forge</code></td>
+          <td><code>Immersive Vehicles-1.12.2-24.0.0</code></td>
         </tr>
         <tr>
-          <td><span data-i18n="compat.case.iv.68">A stick direction</span></td>
-          <td><span data-i18n="compat.case.iv.69">Discrete key bridge</span></td>
-          <td><span data-i18n="compat.case.iv.70">On or off. For a continuous value it needs <b>Analog Smooth</b> <i>and</i> analog movement enabled.</span></td>
+          <td><b>1.16.5</b></td>
+          <td>Forge</td>
+          <td><code>0.9.1-mc1.16.5-forge</code></td>
+          <td><code>Immersive Vehicles-1.16.5-24.0.0</code></td>
         </tr>
         <tr>
-          <td><span data-i18n="compat.case.iv.71">Any other button</span></td>
-          <td><span data-i18n="compat.case.iv.72">Discrete key bridge</span></td>
-          <td><span data-i18n="compat.case.iv.73">On or off, full magnitude. Right for lights, horn, gear — anything that is a switch in the vehicle.</span></td>
+          <td><b>1.18.2</b></td>
+          <td>Forge</td>
+          <td><code>0.9.1-mc1.18.2-forge</code></td>
+          <td><code>Immersive Vehicles-1.18.2-24.0.0</code></td>
+        </tr>
+        <tr>
+          <td><b>1.19.2</b></td>
+          <td>Forge</td>
+          <td><code>0.9.1-mc1.19.2-forge</code></td>
+          <td><code>Immersive Vehicles-1.19.2-24.0.0</code></td>
+        </tr>
+        <tr>
+          <td><b>1.20.1</b></td>
+          <td>Forge</td>
+          <td><code>0.9.1-mc1.20.1-forge</code></td>
+          <td><code>Immersive Vehicles-1.20.1-24.0.0</code></td>
+        </tr>
+        <tr>
+          <td><b>1.21.1</b></td>
+          <td>NeoForge</td>
+          <td><code>0.9.1-mc1.21.1-neoforge</code></td>
+          <td><code>Immersive Vehicles-1.21.1-24.0.0</code></td>
+        </tr>
+        <tr>
+          <td><b>26.1.2</b></td>
+          <td>NeoForge</td>
+          <td><code>0.9.1-mc26.1.2-neoforge</code></td>
+          <td><code>Immersive Vehicles-26.1.2-25.0.0</code></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p>
-    <span data-i18n="compat.case.iv.74">The bridge also stops reading the player's movement impulses. That is why rebinding throttle to <span class="kbd">LT</span> really does remove the stick from the car: pushing the stick up does nothing unless <b>Forward / Throttle</b> is bound to it.</span>
-  </p>
   <p class="small muted">
-    <span data-i18n="compat.case.iv.75">Continuous steering from the stick is the one case that needs <b>Analog Smooth</b>; see <a href="../../guide/feature/analog-movement.html">Analog Movement</a> for the global switch it depends on.</span>
-  </p>
-
-  <h2 id="limits"><span data-i18n="compat.case.iv.76">Known Limitations</span></h2>
-  <ul>
-    <li>
-      <span data-i18n="compat.case.iv.77"><b>IV's own key bindings are ignored.</b> The bridge answers IV's questions about Minecraft's movement keys. If <code>config/mtsconfigclient.json</code> has <code>car.gas</code> / <code>car.turn_*</code> remapped, the key codes no longer line up — reset IV's keyboard controls to <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span>.</span>
-    </li>
-    <li>
-      <span data-i18n="compat.case.iv.78"><b>Never bind IV's built-in joystick.</b> Assign any IV control a joystick axis or button and IV sets <code>kbOverride</code>, stops reading the keyboard, and takes the bridge down with it.</span>
-    </li>
-    <li>
-      <span data-i18n="compat.case.iv.79"><b>One build per Minecraft version.</b> The hook targets a version-stamped IV package (<code>mcinterface1201</code> on 1.20.1), so a different Minecraft version needs its own jar.</span>
-    </li>
-    <li>
-      <span data-i18n="compat.case.iv.80"><b>Client-side only.</b> Nothing is sent to the server and the vehicle's own physics stays on IV's side; a server without the bridge still accepts the vehicle.</span>
-    </li>
-  </ul>
-
-  <h2 id="verify"><span data-i18n="compat.case.iv.81">Check It Worked</span></h2>
-  <p>
-    <span data-i18n="compat.case.iv.82">Drive once, then open <code>logs/latest.log</code> and search for <code>cfx-compat-vehicles</code>:</span>
-  </p>
-  <pre><code>[cfx-compat-vehicles] delivering FORWARD as pressed (keyCode=87)</code></pre>
-  <p>
-    <span data-i18n="compat.case.iv.83">That line means IV asked about a movement key and the answer came from your controller. It prints once per session, on the first successful delivery.</span>
-  </p>
-  <p>
-    <span data-i18n="compat.case.iv.84">If it never appears: confirm you are in a vehicle the config targets (<code>entity:mts:builder_seat</code>), then that IV's own joystick binding is empty, then that IV's keys are still <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span>.</span>
-  </p>
-  <h2 id="source"><span data-i18n="compat.case.source.h2">Environment &amp; source</span></h2>
-  <div class="table-wrap">
-    <table>
-      <tbody>
-        <tr>
-          <td><span data-i18n="compat.case.source.mod">Mod</span></td>
-          <td><span data-i18n="compat.case.iv.source.mod">Immersive Vehicles (MTS) 24.0 on 1.20.1, with Control Flex × Vehicles 0.9.1</span></td>
-        </tr>
-        <tr>
-          <td><span data-i18n="compat.case.source.cf">Control Flex</span></td>
-          <td><span data-i18n="compat.case.iv.source.cf">0.9.1 — the release that registers the four vehicle actions</span></td>
-        </tr>
-        <tr>
-          <td><span data-i18n="compat.case.iv.source.bridge">Bridge</span></td>
-          <td><a href="https://github.com/ControlFlexMC/cfx-compat-vehicles" target="_blank" rel="noopener">ControlFlexMC/cfx-compat-vehicles ↗</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p class="small muted">
-    <span data-i18n="compat.case.iv.related">Related: <a href="../../guide/feature/mod-adaptation.html">Mod Adaptation</a> for the State Adaptation tab used above, <a href="../../guide/feature/analog-movement.html">Analog Movement</a> for stick policies and Analog Smooth, <a href="../../guide/scenario/screen.html">Per-Screen Key Bindings</a> for the same state idea applied to a menu.</span>
+    <span data-i18n="compat.case.iv.v.note">The two file names carry different numbers: IV's <code>24.0.0</code> covers 1.12.2 through 1.21.1, and only 26.1.2 moves to <code>25.0.0</code>. Pick by Minecraft version, never by the number in the name.</span>
   </p>
 
 </main>
