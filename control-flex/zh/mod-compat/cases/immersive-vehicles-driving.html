@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immersive Vehicles (MTS)：用手柄开车 · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/immersive-vehicles-driving.html", "zh": "/control-flex/zh/mod-compat/cases/immersive-vehicles-driving.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="zh")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/immersive-vehicles-driving.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/immersive-vehicles-driving.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/immersive-vehicles-driving.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/immersive-vehicles-driving.html">
+<meta property="og:title" content="Immersive Vehicles (MTS)：用手柄开车 · Control Flex Wiki">
+<meta property="og:locale" content="zh">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="no-sidebar">
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/mod-compat/cases/immersive-vehicles-driving.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
+</header>
+
+<div class="layout no-sidebar">
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← 兼容案例</span></a></p>
+
+  <h1><span>Immersive Vehicles (MTS)：用手柄开车</span></h1>
+  <p class="lead">
+    <span>Immersive Vehicles（MTS）不问 Minecraft 按键状态，而是直接问操作系统 —— 所以手柄要开得动车，得先装一个桥接模组。装好之后左摇杆开箱即用；这一页讲这个默认配置，以及把油门、刹车挪到扳机上要多做的那一步。</span>
+  </p>
+
+  <h2 id="install"><span>开始之前</span></h2>
+  <p>
+    <span>两个 jar，都在客户端。丢进 <code>mods/</code> 启动游戏即可 —— 没有需要手工编辑的文件。</span>
+  </p>
+  <div class="table-wrap">
+    <table class="tbl-names">
+      <thead>
+        <tr>
+          <th><span>组件</span></th>
+          <th><span>版本与作用</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span><b>0.9.1</b> 或更高。旧版本不注册载具动作，这一页的内容都不成立。</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex × Vehicles</span></td>
+          <td><span><b>0.9.1</b> 或更高 —— 桥接模组本体。下面用到的 <code>driving</code> 页也由它随包提供。</span></td>
+        </tr>
+        <tr>
+          <td><span>Immersive Vehicles</span></td>
+          <td><span><b>24.x</b>。可选：没装时桥接模组照常加载，但什么也不做。</span></td>
+        </tr>
+        <tr>
+          <td><span>Minecraft</span></td>
+          <td><span><b>1.20.1</b>，Forge 47+。桥钩的是带版本戳的 IV 包，换 Minecraft 版本需要单独的构建。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span>为什么要多一个模组：IV 的操控走 <code>GLFW.glfwGetKey</code> 直接问操作系统，既不读 <code>KeyMapping</code> 也不读 <code>InputConstants</code>，Control Flex 的三条派发通道都到不了它。GLFW 这一层在 Forge 上不可注入，所以桥只能落在 IV 自己的读键路径里 —— 而且只管四个移动键。</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/mts-config-1.png" alt="Mod Adaptation list showing Control Flex × Vehicles 0.9.1 and Immersive Vehicles with a one-page badge" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>两半都会出现在<b>模组适配</b>里。右侧角标是模组已经带的页数 —— IV 显示 <b>1</b>，就是本桥装进去的 <code>driving</code> 页。</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="default"><span>默认：左摇杆</span></h2>
+  <p>
+    <span>桥在 IV 自己的分组下注册四个动作，并给它们 Main 层的摇杆默认值。不用配置 —— 坐上车就能开。</span>
+  </p>
+  <div class="table-wrap">
+    <table class="tbl-keys">
+      <thead>
+        <tr>
+          <th><span>动作</span></th>
+          <th><span>默认</span></th>
+          <th><span>模式</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>前进 / 油门</span></td>
+          <td><span>左摇杆 ↑</span></td>
+          <td><span>HOLD</span></td>
+        </tr>
+        <tr>
+          <td><span>刹车 / 倒车</span></td>
+          <td><span>左摇杆 ↓</span></td>
+          <td><span>HOLD</span></td>
+        </tr>
+        <tr>
+          <td><span>左转</span></td>
+          <td><span>左摇杆 ←</span></td>
+          <td><span>HOLD</span></td>
+        </tr>
+        <tr>
+          <td><span>右转</span></td>
+          <td><span>左摇杆 →</span></td>
+          <td><span>HOLD</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span>它们挂在 <b>Main</b> 层，所以走路完全不受影响：同一个摇杆在地面上照样移动玩家，因为步行时这四个动作根本不激活。</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/mts-config-2.png" alt="Immersive Vehicles Key Bindings tab with the four vehicle actions on the left stick" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>装好桥之后 IV 的<b>按键绑定</b>页。最下面四行就是桥注册的动作，Main 层、摇杆、<b>HOLD</b>；上面那些来自 IV 自己。</span>
+    </figcaption>
+  </figure>
+  <p class="small muted">
+    <span>船、马这类原版载具不走这条桥 —— 它们由 Control Flex 内置的载具 / 坐骑策略处理，见<a href="../../guide/feature/analog-movement.html">模拟移动</a>。</span>
+  </p>
+
+  <h2 id="conflict"><span>为什么扳机需要一个「状态」</span></h2>
+  <p>
+    <span>迟早你会想要赛车布局：<span class="kbd">LT</span> 油门、<span class="kbd">RT</span> 刹车。直接在按键映射里改这两个动作是不行的 —— Main 层上扳机本来就有活：<span class="kbd">LT</span> 是<b>使用 / 放置</b>，<span class="kbd">RT</span> 是<b>攻击</b>。</span>
+  </p>
+  <p>
+    <span>把「前进 / 油门」在 Main 上改到 <span class="kbd">LT</span>，这个改动会跟着你下车：步行时 <span class="kbd">LT</span> 去拉一个什么也不做的油门，同时再也放不了方块。反过来把<b>使用 / 放置</b>挪开，等于为了一个载具改掉了整个游戏的核心键位。</span>
+  </p>
+  <div class="callout tip">
+    <p>
+      <span><b>判断标准：</b>凡是「因为某个载具」才要改的绑定，都放进驾驶状态，不要放进按键映射。状态只在你坐进配置点名的目标时生效；下车后基础映射自己回来。</span>
+    </p>
+  </div>
+
+  <h2 id="override"><span>把油门、刹车挪到扳机上</span></h2>
+  <p>
+    <span>桥自带的兼容文件已经声明了这个状态，页面本身是现成的 —— 只差把你的绑定填进去。</span>
+  </p>
+
+  <ol>
+    <li>
+      <p>
+        <span>打开<b>模组适配 → Immersive Vehicles (MTS)</b>，切到<b>状态适配</b>标签。</span>
+      </p>
+      <figure class="shot">
+        <img src="../../../assets/img/zh/mts-config-3.png" alt="State Adaptation tab with a Driving card for entity mts builder_seat and three add buttons at the bottom" loading="lazy" width="2880" height="1800">
+        <figcaption>
+          <span>一张卡片：状态类型<b>驾驶</b>，目标 <code>entity:mts:builder_seat</code>，4 条覆盖。右侧的 <b>User</b> 标记表示你的改动已经和随包文件不同；底部那一行是「缺页时新建」的地方。</span>
+        </figcaption>
+      </figure>
+      <p class="small muted">
+        <span>列表是空的？先坐进一次 IV 的载具再打开这个界面，然后按底部的 <b>+ 添加驾驶适配</b>，在最近目标里选 <code>entity:mts:builder_seat</code> —— 这个列表只认你真正坐过的东西。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>打开这张卡片。<b>适用对象</b>就是目标；<b>移动模式</b>先留在 <b>Keyboard-like 8-way</b> —— IV 读的是按键状态，八向量化正是它那条键盘路径要的形状。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>按底部的 <b>+ 添加覆盖映射</b>，勾上<b>前进 / 油门</b>、<b>刹车 / 倒车</b>、<b>左转</b>、<b>右转</b>，再加上<b>使用 / 放置</b>和<b>攻击</b>。最后两个才是必须从 <span class="kbd">LT</span> / <span class="kbd">RT</span> 上挪开的那对。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>按下面填：</span>
+      </p>
+      <div class="table-wrap">
+        <table class="tbl-keys">
+          <thead>
+            <tr>
+              <th><span>动作</span></th>
+              <th><span>MAIN</span></th>
+              <th><span>SCREEN</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span>前进 / 油门</span></td>
+              <td><span class="kbd">LT</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span>刹车 / 倒车</span></td>
+              <td><span class="kbd">RT</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span>左转 / 右转</span></td>
+              <td><span>左摇杆 ← →</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span>使用 / 放置</span></td>
+              <td><span class="kbd">X</span></td>
+              <td><span class="kbd">LT</span></td>
+            </tr>
+            <tr>
+              <td><span>攻击</span></td>
+              <td><span class="kbd">Y</span></td>
+              <td><span class="kbd">RT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <span><b>SCREEN</b> 这一列就是最后两行的意义：GUI 层只在界面打开时存在，所以 <span class="kbd">LT</span> / <span class="kbd">RT</span> 在背包里照样点击、照样挥击，却永远不会和油门、刹车抢。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span><b>保存</b>。结果写进 <code>config/controlflex/compat/user/mts.json</code>；随包的 <code>compat/mods/mts.json</code> 原样不动，所以删掉这张卡片就能回到默认。</span>
+      </p>
+    </li>
+  </ol>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/mts-config-4.png" alt="Driving Override Mappings page with throttle on LT, brake on RT and Use and Attack moved to X and Y" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>填完的样子：<b>前进 / 油门</b>在 <span class="kbd">LT</span>，<b>刹车 / 倒车</b>在 <span class="kbd">RT</span>，转向还在摇杆上，<b>使用 / 放置</b> / <b>攻击</b> 在 Main 层退到 <span class="kbd">X</span> / <span class="kbd">Y</span>，同时把 <span class="kbd">LT</span> / <span class="kbd">RT</span> 留在 Screen 层。6 条覆盖，1 个目标。</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="analog"><span>到底有多「模拟」</span></h2>
+  <p>
+    <span>扳机和摇杆走的不是同一条路，这一点能解释绝大多数「我的油门只有 0 和 100」的反馈。</span>
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span>绑定到</span></th>
+          <th><span>走哪条路</span></th>
+          <th><span>得到什么</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="kbd">LT</span> / <span class="kbd">RT</span></td>
+          <td><span>IV 的摇杆轴</span></td>
+          <td><span>连续的 0–1，不用任何设置。它完全无视移动模式和全局「模拟移动」开关。</span></td>
+        </tr>
+        <tr>
+          <td><span>摇杆方向</span></td>
+          <td><span>离散按键桥</span></td>
+          <td><span>开或关。要连续值就得开 <b>Analog Smooth</b>，<i>并且</i>打开「模拟移动」。</span></td>
+        </tr>
+        <tr>
+          <td><span>其他任意按键</span></td>
+          <td><span>离散按键桥</span></td>
+          <td><span>开或关，满量。适合任何「开关式」的操作。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span>桥也不再读玩家的移动脉冲。这就是为什么把油门改到 <span class="kbd">LT</span> 之后摇杆真的退出了这辆车：只要「前进 / 油门」没绑在摇杆上，往上推不会发生任何事。</span>
+  </p>
+  <p class="small muted">
+    <span>从摇杆拿连续转向是唯一需要 <b>Analog Smooth</b> 的情况；它依赖的全局开关见<a href="../../guide/feature/analog-movement.html">模拟移动</a>。</span>
+  </p>
+
+  <h2 id="limits"><span>已知局限</span></h2>
+  <ul>
+    <li>
+      <span><b>IV 自己的键位会被忽略。</b>桥回答的是「Minecraft 的移动键」这个问题。如果 <code>config/mtsconfigclient.json</code> 里改过 <code>car.gas</code> / <code>car.turn_*</code>，键码就对不上了 —— 把 IV 的键盘控制恢复成 <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span>。</span>
+    </li>
+    <li>
+      <span><b>不要给 IV 绑定它自带的摇杆。</b>只要有任何 IV 控件被指派到手柄轴或按键，IV 就会置 <code>kbOverride</code>、完全停止读键盘，桥也跟着失效。</span>
+    </li>
+    <li>
+      <span><b>每个 Minecraft 版本一个构建。</b>钩子打在带版本戳的 IV 包上（1.20.1 是 <code>mcinterface1201</code>），换版本要换 jar。</span>
+    </li>
+    <li>
+      <span><b>纯客户端。</b>不向服务端发送任何东西，载具物理仍在 IV 那边；服务端没装这个桥也照常接受这辆车。</span>
+    </li>
+  </ul>
+
+  <h2 id="verify"><span>确认它真的生效了</span></h2>
+  <p>
+    <span>开一次车，然后打开 <code>logs/latest.log</code> 搜 <code>cfx-compat-vehicles</code>：</span>
+  </p>
+  <pre><code>[cfx-compat-vehicles] delivering FORWARD as pressed (keyCode=87)</code></pre>
+  <p>
+    <span>出现这一行，说明 IV 问了某个移动键，而答案是手柄给的。每个会话只在第一次成功投递时打印一次。</span>
+  </p>
+  <p>
+    <span>一直不出现的话：先确认你坐的是配置点名的载具（<code>entity:mts:builder_seat</code>），再看 IV 自带的摇杆绑定是不是空的，最后确认 IV 的键位还是 <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span>。</span>
+  </p>
+  <h2 id="source"><span>环境与来源</span></h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><span>模组</span></td>
+          <td><span>Immersive Vehicles (MTS) 24.0，1.20.1，配 Control Flex × Vehicles 0.9.1</span></td>
+        </tr>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span>0.9.1 —— 注册四个载具动作的那一版</span></td>
+        </tr>
+        <tr>
+          <td><span>桥接模组</span></td>
+          <td><a href="https://github.com/ControlFlexMC/cfx-compat-vehicles" target="_blank" rel="noopener">ControlFlexMC/cfx-compat-vehicles ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    <span>相关：上面用到的界面见<a href="../../guide/feature/mod-adaptation.html">模组适配</a>，摇杆策略与 Analog Smooth 见<a href="../../guide/feature/analog-movement.html">模拟移动</a>，同样的状态思路用在界面上见<a href="../../guide/scenario/screen.html">为 Screen 配置按键</a>。</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">报告问题 ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置 ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>

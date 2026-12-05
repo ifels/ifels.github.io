@@ -612,6 +612,21 @@ td:first-child { font-weight: 560; }
 .tbl-field th:first-child,
 .tbl-field td:first-child { width: 170px; white-space: nowrap; }
 
+/* Action → binding tables: the trailing cells hold a key name or a mode, one
+   short token each, so the action column takes the rest of the width. */
+.tbl-keys th:not(:first-child),
+.tbl-keys td:not(:first-child) { width: 15%; }
+
+/* Phones: 15% is too narrow for a binding such as "Left stick ← →", which then
+   breaks into three lines. Flip the split — let the trailing cells shrink to
+   their content and give the action column what is left. */
+@media (max-width: 640px) {
+  .tbl-keys th:first-child,
+  .tbl-keys td:first-child { width: auto; }
+  .tbl-keys th:not(:first-child),
+  .tbl-keys td:not(:first-child) { width: 1%; white-space: nowrap; }
+}
+
 /* Triage table: the symptom column needs enough room for long tokens such as
    UnsatisfiedLinkError, and the action column must stay on one line. */
 .tbl-issues th:first-child,
