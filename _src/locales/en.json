@@ -959,7 +959,7 @@
   "home.53": "Read more →",
   "home.54": "Supported Versions &amp; Platforms",
   "home.55": "Loaders",
-  "home.56": "13 Minecraft versions in total; Fabric builds require Fabric API, and SDL3 is bundled (on Android it comes from the launcher, so nothing to install). Per-version dependencies are on <a href=\"guide/versions.html\">Minecraft Versions</a>; desktop vs. Android launcher differences are on <a href=\"guide/platforms.html\">Platform Support</a>.",
+  "home.56": "15 Minecraft versions in total; Fabric builds require Fabric API, and SDL3 is bundled (on Android it comes from the launcher, so nothing to install). Per-version dependencies are on <a href=\"guide/versions.html\">Minecraft Versions</a>; desktop vs. Android launcher differences are on <a href=\"guide/platforms.html\">Platform Support</a>.",
   "home.57": "Up and Running in Three Steps",
   "home.58": "Download the JAR for your MC version and loader from <a href=\"https://www.curseforge.com/minecraft/mc-mods/control-flex\" target=\"_blank\" rel=\"noopener\">CurseForge</a> and drop it into <code>mods/</code>.",
   "home.59": "Launch the game and connect a controller — Control Flex detects it via SDL3 (hotplug supported).",

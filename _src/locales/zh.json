@@ -958,7 +958,7 @@
   "home.53": "查看详解 →",
   "home.54": "支持的版本与平台",
   "home.55": "加载器",
-  "home.56": "共 13 个 MC 版本；Fabric 版需要 Fabric API，SDL3 已内置（Android 上由启动器提供，无需单独安装）。逐版本依赖见 <a href=\"guide/versions.html\">MC 版本支持</a>，桌面与 Android 启动器的差异见 <a href=\"guide/platforms.html\">平台支持</a>。",
+  "home.56": "共 15 个 MC 版本；Fabric 版需要 Fabric API，SDL3 已内置（Android 上由启动器提供，无需单独安装）。逐版本依赖见 <a href=\"guide/versions.html\">MC 版本支持</a>，桌面与 Android 启动器的差异见 <a href=\"guide/platforms.html\">平台支持</a>。",
   "home.57": "三步上手",
   "home.58": "在 <a href=\"https://www.curseforge.com/minecraft/mc-mods/control-flex\" target=\"_blank\" rel=\"noopener\">CurseForge</a> 下载对应 MC 版本与加载器的 JAR，放进 <code>mods/</code> 文件夹。",
   "home.59": "启动游戏，连接手柄 —— Control Flex 通过 SDL3 自动识别（支持热插拔）。",
