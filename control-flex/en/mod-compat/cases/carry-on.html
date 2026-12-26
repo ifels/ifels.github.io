@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carry On: carrying blocks with a controller · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/carry-on.html", "zh": "/control-flex/zh/mod-compat/cases/carry-on.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="en")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/en/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/carry-on.html">
+<meta property="og:title" content="Carry On: carrying blocks with a controller · Control Flex Wiki">
+<meta property="og:locale" content="en">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="no-sidebar">
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">English</span><a href="/control-flex/zh/mod-compat/cases/carry-on.html" hreflang="zh" lang="zh" data-set-lang="zh">中文</a></div>
+</header>
+
+<div class="layout no-sidebar">
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← Compatibility Cases</span></a></p>
+
+  <h1><span>Carry On: carrying blocks with a controller</span></h1>
+  <p class="lead">
+    <span>Carry On lets you pick up blocks and entities with empty hands and carry them around. Just binding the Carry action on the controller is not enough: Carry On reads its own key, so that key must stay bound to a keyboard key — and on Fabric it cannot be Left Shift if Sneak uses it. The Carry On community config wires the action up so the controller can drive it.</span>
+  </p>
+
+  <h2 id="install"><span>What You Need</span></h2>
+  <p>
+    <span>Control Flex, Carry On and a JSON community config. There is no bridge jar.</span>
+  </p>
+  <div class="table-wrap">
+    <table class="tbl-names">
+      <thead>
+        <tr>
+          <th><span>Component</span></th>
+          <th><span>Version and what it does</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span><b>0.9.1</b> or newer — from <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
+        </tr>
+        <tr>
+          <td><span>Carry On</span></td>
+          <td><span>Take the latest build for your Minecraft version from <a href="https://www.curseforge.com/minecraft/mc-mods/carry-on" target="_blank" rel="noopener">CurseForge ↗</a>.</span></td>
+        </tr>
+        <tr>
+          <td><span>Carry On config</span></td>
+          <td><span>From <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">cfx-compat-configs ↗</a> — a community JSON config, not a bridge mod.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span>Apply it from <b>Mod Adaptation</b> → <b>⋮</b> (top right) → <b>Sync Configs</b>.</span>
+  </p>
+  <figure class="shot">
+    <img src="../../../assets/img/en/carry-on-config-1.png" alt="Mod Adaptation list with Carry On showing a one-entry config badge" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>Once the config has been applied, Carry On shows a <b>1</b> badge in <b>Mod Adaptation</b>. The badge is the community config.</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="setup"><span>Set Up the Action</span></h2>
+  <p>
+    <span>Open <b>Mod Adaptation → Carry On → Carry</b>. The Category and ID show that the action belongs to Carry On: <code>carryon:key.carry.desc</code>.</span>
+  </p>
+  <p>
+    <span>In <b>Keyboard &amp; Mouse Binding</b>, keep a key assigned. On (Neo)Forge the default <span class="kbd">Left Shift</span> can stay — (Neo)Forge lets Carry On share it with Sneak. On Fabric, pick a key nothing else uses, such as <span class="kbd">C</span> in the screenshot. Do not reuse Left Shift if Sneak is on it. The keyboard key never needs to be pressed.</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/carry-on-config-2-forge.png" alt="Carry On action details on (Neo)Forge with Left Shift, RS and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>(Neo)Forge</b>: In-Game Main Mapping <span class="kbd">RS</span>, mode <b>Hold</b>, with Left Shift left in place. Only Main has a button; the other layers stay empty.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="../../../assets/img/en/carry-on-config-2-fabric.png" alt="Carry On action details on Fabric with C, RS and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Fabric</b>: the same setup with <span class="kbd">C</span> as the keyboard key. Fabric only drives one KeyMapping per key, so Left Shift is left to Sneak.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    <span>Bind the Carry button under <b>Gamepad Layer Bindings → In-Game Main Mapping</b> — <span class="kbd">RS</span> in the screenshots. Mode must be <b>HOLD</b>; the config sets that default, but if this action already had a saved mode, set it to HOLD yourself. Leave the shift layers empty. Make sure Use is bound in the same layer (for example <span class="kbd">LT</span> on Main); if Carry is on a shift layer, bind Use there too.</span>
+  </p>
+
+  <div class="callout tip">
+    <p>
+      <span><b>Rule from the config:</b> keep Carry bound to a keyboard key; hold the controller Carry button (HOLD mode), then press USE. On Fabric, use a keyboard key that no other action owns.</span>
+    </p>
+  </div>
+
+  <h2 id="usage"><span>How to Use It</span></h2>
+  <p>
+    <span>With Carry and Use on the same layer, picking something up is one held button and one press.</span>
+  </p>
+  <ol>
+    <li>
+      <p>
+        <span>Hold the Carry button (<span class="kbd">RS</span>) and look at a block or entity. With it still held, press Use (for example <span class="kbd">LT</span>).</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>To put it down, press Use again.</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>The keyboard key is only a permit: Carry On has to see a bound KeyMapping. Control Flex supplies the presses, so you do not press it.</span>
+      </p>
+    </li>
+  </ol>
+  <p class="small muted">
+    <span>If nothing happens, check in order: Use is bound in the current layer, the controller Carry button is actually held, the mode is HOLD, and the keyboard key is not Unbound (and on Fabric, not shared with another action).</span>
+  </p>
+
+  <p class="small muted">
+    <span>Related: <a href="../../guide/feature/mod-adaptation.html">Mod Adaptation</a> for Sync Configs, <a href="../../guide/feature/trigger-modes.html">Trigger Modes</a> for HOLD, <a href="../json.html">Compatibility JSON</a> for community configs.</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">Report issues ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">Community configs ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>

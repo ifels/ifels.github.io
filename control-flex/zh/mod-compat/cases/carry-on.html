@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carry On：用手柄搬运方块 · Control Flex Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f9d55'/%3E%3Ctext x='16' y='21' font-size='11' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECFX%3C/text%3E%3C/svg%3E">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={"en": "/control-flex/en/mod-compat/cases/carry-on.html", "zh": "/control-flex/zh/mod-compat/cases/carry-on.html"};if(!m[q])return;try{localStorage.setItem('preferredLang',q);}catch(e){}if(q!=="zh")location.replace(m[q]+location.hash);})();</script>
+<link rel="canonical" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="en" href="https://ifels.github.io/control-flex/en/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="zh" href="https://ifels.github.io/control-flex/zh/mod-compat/cases/carry-on.html">
+<link rel="alternate" hreflang="x-default" href="https://ifels.github.io/control-flex/en/mod-compat/cases/carry-on.html">
+<meta property="og:title" content="Carry On：用手柄搬运方块 · Control Flex Wiki">
+<meta property="og:locale" content="zh">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="no-sidebar">
+<header class="topbar">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-mark">CFX</span><span class="brand-text">Control Flex&nbsp;Wiki</span></a>
+  <nav class="topnav">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="en-only" href="https://discord.gg/Vcn95GSqdD" target="_blank" rel="noopener">Discord ↗</a>
+    <a class="zh-only" href="https://kook.vip/19sLvS" target="_blank" rel="noopener">Kook ↗</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language"><a href="/control-flex/en/mod-compat/cases/carry-on.html" hreflang="en" lang="en" data-set-lang="en">English</a><span class="lang-current" aria-current="true">中文</span></div>
+</header>
+
+<div class="layout no-sidebar">
+
+<main class="content">
+
+  <p class="small muted"><a href="index.html"><span>← 兼容案例</span></a></p>
+
+  <h1><span>Carry On：用手柄搬运方块</span></h1>
+  <p class="lead">
+    <span>Carry On 是一个让玩家空手抱起方块和实体、随身搬运的模组。只把 Carry 动作绑定到手柄上还不够：Carry On 读取的是自己的键，所以这个键必须保留一个键盘按键绑定；在 Fabric 上，如果潜行占用了左 Shift，就不能再用它。Carry On 的社区配置把动作接好，让手柄能够驱动它。</span>
+  </p>
+
+  <h2 id="install"><span>需要什么</span></h2>
+  <p>
+    <span>Control Flex、Carry On，再加一份 JSON 社区配置。不需要桥接模组的 jar。</span>
+  </p>
+  <div class="table-wrap">
+    <table class="tbl-names">
+      <thead>
+        <tr>
+          <th><span>组件</span></th>
+          <th><span>版本与作用</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>Control Flex</span></td>
+          <td><span><b>0.9.1</b> 或更高 —— 从 <a href="https://www.curseforge.com/minecraft/mc-mods/control-flex" target="_blank" rel="noopener">CurseForge ↗</a> 下载。</span></td>
+        </tr>
+        <tr>
+          <td><span>Carry On</span></td>
+          <td><span>按你的 Minecraft 版本，从 <a href="https://www.curseforge.com/minecraft/mc-mods/carry-on" target="_blank" rel="noopener">CurseForge ↗</a> 下载最新版本。</span></td>
+        </tr>
+        <tr>
+          <td><span>Carry On 配置</span></td>
+          <td><span>来自 <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">cfx-compat-configs ↗</a> 的社区 JSON 配置，不是桥接模组。</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span>在 <b>模组适配</b> → 右上角 <b>⋮</b> → <b>Sync Configs</b> 里同步。</span>
+  </p>
+  <figure class="shot">
+    <img src="../../../assets/img/zh/carry-on-config-1.png" alt="Mod Adaptation list with Carry On showing a one-entry config badge" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span>配置应用后，Carry On 会出现在模组适配列表里，右侧 <b>1</b> 的角标就是这份社区配置。</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="setup"><span>设置 Carry 动作</span></h2>
+  <p>
+    <span>打开 <b>模组适配 → Carry On → Carry</b>。类别和 ID 显示动作已经归属到 Carry On：<code>carryon:key.carry.desc</code>。</span>
+  </p>
+  <p>
+    <span>在 <b>键鼠按键绑定</b> 里保留一个键盘键。(Neo)Forge 上默认的 <span class="kbd">左 Shift</span> 可以保留 —— (Neo)Forge 允许 Carry On 和潜行共用它。Fabric 上请选一个没有被其它动作占用的键，例如截图里的 <span class="kbd">C</span>。如果潜行已经占用左 Shift，就不要再用它。键盘键全程不需要按。</span>
+  </p>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/carry-on-config-2-forge.png" alt="Carry On action details on (Neo)Forge with Left Shift, RS and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>(Neo)Forge</b>：游戏内主映射 <span class="kbd">RS</span>，模式 <b>Hold</b>，左 Shift 保持原位。只有主映射绑了键，其它层保持为空。</span>
+    </figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="../../../assets/img/zh/carry-on-config-2-fabric.png" alt="Carry On action details on Fabric with C, RS and Hold" loading="lazy" width="2880" height="1800">
+    <figcaption>
+      <span><b>Fabric</b>：同样的设置，键盘键换成 <span class="kbd">C</span>。Fabric 同一个键只会驱动一个 KeyMapping，所以左 Shift 留给潜行。</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    <span>在 <b>手柄按键分层绑定 → 游戏内主映射</b> 里绑定 Carry —— 截图里是 <span class="kbd">RS</span>。模式必须是 <b>HOLD</b>；配置会预设这个默认值，但如果这条动作之前已经保存过别的模式，请手动改成 HOLD。Shift 各层留空。确保 Use 在同一个层里也有绑定（例如 Main 上绑到 <span class="kbd">LT</span>）；如果把 Carry 放到 Shift 层，就要在那个层里也绑 Use。</span>
+  </p>
+
+  <div class="callout tip">
+    <p>
+      <span><b>配置里的规则：</b>保留 Carry 的键盘键；按住手柄的 Carry 按键（HOLD 模式），再按 USE。Fabric 上请使用没有被其它动作占用的键盘键。</span>
+    </p>
+  </div>
+
+  <h2 id="usage"><span>怎么用</span></h2>
+  <p>
+    <span>只要 Carry 和 Use 在同一个层里，抱起就是按住一个键再按一下。</span>
+  </p>
+  <ol>
+    <li>
+      <p>
+        <span>按住 Carry 键（<span class="kbd">RS</span>），看向方块或实体，保持按住的姿势按 Use（例如 <span class="kbd">LT</span>）。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>要放下来时，再按一次 Use。</span>
+      </p>
+    </li>
+    <li>
+      <p>
+        <span>键盘键只是一张「许可证」：Carry On 必须看到一个已绑定的 KeyMapping。实际按键由 Control Flex 提供，所以你不需要按它。</span>
+      </p>
+    </li>
+  </ol>
+  <p class="small muted">
+    <span>如果没反应，按顺序确认：Use 在当前层有绑定、手柄 Carry 键确实按住了、模式是 HOLD、键盘键不是未绑定（Fabric 上还要确认没有和其它动作共键）。</span>
+  </p>
+
+  <p class="small muted">
+    <span>相关：Sync Configs 见<a href="../../guide/feature/mod-adaptation.html">模组适配</a>，HOLD 模式见<a href="../../guide/feature/trigger-modes.html">触发模式</a>，社区配置见<a href="../json.html">兼容配置</a>。</span>
+  </p>
+
+</main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Control Flex — LGPL-3.0 · SDL3 (zlib)</span>
+    <a href="https://github.com/ControlFlexMC/control-flex/issues" target="_blank" rel="noopener">报告问题 ↗</a>
+    <a href="https://github.com/ControlFlexMC/control-flex-api" target="_blank" rel="noopener">control-flex-api ↗</a>
+    <a href="https://github.com/ControlFlexMC/cfx-compat-configs" target="_blank" rel="noopener">社区兼容配置 ↗</a>
+  </div>
+</footer>
+
+<script src="../../../assets/app.js" defer></script>
+</body>
+</html>
